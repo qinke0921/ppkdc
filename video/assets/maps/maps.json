@@ -1,5 +1,5 @@
 {
- "real": 44,
+ "real": 45,
  "total": 45,
  "maps": [
   {
@@ -110,7 +110,7 @@
   {
    "name": "大海盗船长",
    "file": "大海盗船长.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "浮空要塞",
