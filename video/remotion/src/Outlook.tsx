@@ -123,6 +123,22 @@ export const Outlook: React.FC = () => {
         <Reveal at={100} size={62}>
           携手共建<span style={{ color: GOLD }}>演门</span>辉煌新篇章
         </Reveal>
+
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: 18,
+            marginTop: 14,
+            opacity: interpolate(frame, [140, 170], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(frame, [140, 170], [18, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+          }}
+        >
+          <div style={{ width: 4, height: 46, background: `linear-gradient(180deg, ${GOLD}, ${MAGENTA})`, borderRadius: 2 }} />
+          <div style={{ fontSize: 40, fontWeight: 700, color: 'rgba(255,255,255,0.92)', letterSpacing: 3 }}>
+            不止师傅，更是<span style={{ color: GOLD }}>挚友</span>
+          </div>
+        </div>
       </div>
 
       <div
@@ -133,7 +149,7 @@ export const Outlook: React.FC = () => {
           fontSize: 22,
           letterSpacing: 4,
           color: 'rgba(255,255,255,0.38)',
-          opacity: interpolate(frame, [130, 160], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+          opacity: interpolate(frame, [180, 210], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
         }}
       >
         主演亲传弟子 · 2025 — 2026

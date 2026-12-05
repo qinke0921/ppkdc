@@ -15,7 +15,7 @@ const INTRO = 180;
 const AWARDS = 330;
 const LINES = 180;
 const WEEK = 120;
-const OUTLOOK = 300;
+const OUTLOOK = 340;
 const END = 120;
 
 const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children }) => {
