@@ -10,7 +10,7 @@ type W = { index: number; mapName: string; image: string; dateRange: string; pas
 const ALL = mapsRaw as unknown as W[];
 
 const STEP = 4.5;        // 每张 0.15 秒
-const START = 24;
+const START = 30;
 const FAN_AT = Math.round(START + ALL.length * STEP + 12);
 const FAN_DUR = 46;
 const HOLD = 40;
@@ -25,8 +25,7 @@ export const IntroMaps: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleIn = spring({ frame: frame - 20, fps, config: { damping: 200 } });
-  const leadLine = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: 'clamp' });
+  const titleIn = spring({ frame: frame - 28, fps, config: { damping: 200 } });
   const fan = spring({ frame: frame - FAN_AT, fps, config: { damping: 26, stiffness: 70 } });
 
   const shown = Math.min(ALL.length, Math.max(0, Math.floor((frame - START) / STEP) + 1));
@@ -42,19 +41,43 @@ export const IntroMaps: React.FC = () => {
         }}
       />
 
-      {frame < 26 && (
-        <div
-          style={{
-            position: 'absolute',
-            top: '46%',
-            left: '50%',
-            transform: 'translate(-50%, -50%)',
-            width: 420 * leadLine,
-            height: 3,
-            background: `linear-gradient(90deg, transparent, ${CYAN}, ${MAGENTA}, transparent)`,
-            boxShadow: `0 0 24px ${CYAN}88`,
-          }}
-        />
+      {frame < 40 && (
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
+          {[0, 1, 2, 3].map((i) => {
+            const p = interpolate(frame, [i * 4, 26 + i * 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const r = 30 + p * (420 + i * 90);
+            return (
+              <circle
+                key={i}
+                cx={540}
+                cy={950}
+                r={r}
+                fill="none"
+                stroke={i % 2 ? MAGENTA : CYAN}
+                strokeWidth={3 - i * 0.4}
+                opacity={(1 - p) * 0.85}
+                style={{ filter: `drop-shadow(0 0 12px ${i % 2 ? MAGENTA : CYAN})` }}
+              />
+            );
+          })}
+          {Array.from({ length: 18 }, (_, i) => {
+            const a = (i / 18) * Math.PI * 2 + frame * 0.03;
+            const len = interpolate(frame, [0, 26], [0, 260], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const fade = Math.max(0, 1 - frame / 38);
+            return (
+              <line
+                key={`l${i}`}
+                x1={540 + Math.cos(a) * 70}
+                y1={950 + Math.sin(a) * 70}
+                x2={540 + Math.cos(a) * (70 + len)}
+                y2={950 + Math.sin(a) * (70 + len)}
+                stroke={CYAN}
+                strokeWidth={2}
+                opacity={fade * 0.55}
+              />
+            );
+          })}
+        </svg>
       )}
 
       <div style={{ position: 'absolute', top: 74, left: 54, opacity: titleIn, transform: `translateY(${(1 - titleIn) * 24}px)` }}>
