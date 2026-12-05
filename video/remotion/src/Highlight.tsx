@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { Sample } from './Sample';
+import { IntroMaps } from './IntroMaps';
 import { Awards } from './Awards';
 import { LineChanges } from './LineChanges';
 import { WeekRecap, WeekRecapProps } from './WeekRecap';
@@ -11,7 +11,7 @@ import dataRaw from './highlight.json';
 const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
 const weeks = data.weeks;
 
-const INTRO = 180;
+const INTRO = 320;
 const AWARDS = 200;
 const LINES = 180;
 const WEEK = 120;
@@ -20,7 +20,7 @@ const END = 120;
 const XFADE = 12;
 
 const scenes: { node: React.ReactNode; d: number }[] = [
-  { node: <Sample />, d: INTRO },
+  { node: <IntroMaps />, d: INTRO },
   { node: <Awards />, d: AWARDS },
   { node: <LineChanges />, d: LINES },
   ...weeks.map((w, i) => ({ node: <WeekRecap key={i} {...w} />, d: WEEK })),
