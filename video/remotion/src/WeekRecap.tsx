@@ -13,6 +13,8 @@ const CYAN = '#00E5FF';
 const MAGENTA = '#FF2BD6';
 const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
+type Submitted = { name: string; time: string; status: string };
+
 export type WeekRecapProps = {
   index: number;
   mapName: string;
@@ -20,16 +22,19 @@ export type WeekRecapProps = {
   difficulty: string;
   image: string;
   top: { name: string; time: string; line: string; status: string }[];
+  submitted: Submitted[];
   joined: number;
   roster: number;
+  total: number;
   passed: number;
   absent: number;
 };
 
-const STATUS_COLOR: Record<string, string> = {
-  over: '#FFC14D',
-  passed: '#3DDC97',
-  missed: '#FF5C7A',
+const STATUS: Record<string, { color: string; mark: string }> = {
+  over: { color: '#FFC14D', mark: '⚡' },
+  passed: { color: '#3DDC97', mark: '✓' },
+  missed: { color: '#FF5C7A', mark: '✕' },
+  no_target: { color: '#8FA3C0', mark: '—' },
 };
 
 const Grid: React.FC<{ opacity: number; shift: number }> = ({ opacity, shift }) => {
@@ -49,11 +54,11 @@ const Grid: React.FC<{ opacity: number; shift: number }> = ({ opacity, shift }) 
         </linearGradient>
       </defs>
       {vlines.map((i) => (
-        <line key={i} x1={540} y1={1500} x2={540 + i * 140 + shift * 3} y2={1920} stroke="url(#wv)" strokeWidth={2} />
+        <line key={i} x1={540} y1={1560} x2={540 + i * 140 + shift * 3} y2={1920} stroke="url(#wv)" strokeWidth={2} />
       ))}
       {hlines.map((i) => {
         const t = (i / hlines.length + shift / 700) % 1;
-        const y = 1500 + Math.pow(t, 2.2) * 420;
+        const y = 1560 + Math.pow(t, 2.2) * 360;
         return <line key={`h${i}`} x1={0} y1={y} x2={1080} y2={y} stroke="url(#wh)" strokeWidth={1.5} />;
       })}
     </svg>
@@ -69,12 +74,18 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
 
   const headIn = spring({ frame: frame - 4, fps, config: { damping: 200 } });
   const imgIn = spring({ frame: frame - 14, fps, config: { damping: 18, stiffness: 90 } });
-  const imgScale = interpolate(frame, [14, 150], [1.12, 1.0], { extrapolateRight: 'clamp' });
+  const imgScale = interpolate(frame, [14, 150], [1.1, 1.0], { extrapolateRight: 'clamp' });
   const imgOpacity = interpolate(imgIn, [0, 1], [0, 1]);
 
   const statsIn = spring({ frame: frame - 104, fps, config: { damping: 200 } });
   const rate = p.joined ? Math.round((p.passed / p.joined) * 100) : 0;
   const barW = interpolate(statsIn, [0, 1], [0, rate]);
+
+  const counts = {
+    over: p.submitted.filter((m) => m.status === 'over').length,
+    passed: p.submitted.filter((m) => m.status === 'passed').length,
+    absent: p.roster - p.submitted.length,
+  };
 
   return (
     <AbsoluteFill style={{ background: '#05060F', fontFamily: FONT, overflow: 'hidden' }}>
@@ -89,7 +100,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
       <div
         style={{
           position: 'absolute',
-          top: 96,
+          top: 88,
           left: 60,
           right: 60,
           display: 'flex',
@@ -99,58 +110,54 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
           transform: `translateY(${(1 - headIn) * 24}px)`,
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'baseline', gap: 18 }}>
-          <div style={{ fontSize: 92, fontWeight: 900, color: '#fff', lineHeight: 1 }}>
-            第 {p.index}
-          </div>
-          <div style={{ fontSize: 34, color: CYAN, fontWeight: 700 }}>期</div>
+        <div style={{ display: 'flex', alignItems: 'baseline', gap: 16 }}>
+          <div style={{ fontSize: 86, fontWeight: 900, color: '#fff', lineHeight: 1 }}>第 {p.index}</div>
+          <div style={{ fontSize: 32, color: CYAN, fontWeight: 700 }}>期</div>
           <div
             style={{
-              marginLeft: 10,
-              padding: '6px 16px',
+              marginLeft: 8,
+              padding: '5px 14px',
               borderRadius: 8,
               border: `1px solid ${CYAN}66`,
               color: CYAN,
-              fontSize: 24,
+              fontSize: 22,
             }}
           >
             {p.difficulty}
           </div>
         </div>
-        <div style={{ fontSize: 26, color: 'rgba(255,255,255,0.55)', letterSpacing: 1 }}>{p.dateRange}</div>
+        <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.55)' }}>{p.dateRange}</div>
       </div>
 
-      {/* 地图名 */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 220,
-          left: 60,
-          opacity: headIn,
-          transform: `translateY(${(1 - headIn) * 20}px)`,
-        }}
-      >
-        <div
-          style={{
-            fontSize: 84,
-            fontWeight: 900,
-            color: '#fff',
-            letterSpacing: 2,
-            textShadow: `0 0 30px ${CYAN}55`,
-          }}
-        >
+      {/* 地图名 + 统计 */}
+      <div style={{ position: 'absolute', top: 196, left: 60, opacity: headIn }}>
+        <div style={{ fontSize: 76, fontWeight: 900, color: '#fff', letterSpacing: 2, textShadow: `0 0 28px ${CYAN}55` }}>
           {p.mapName}
+        </div>
+        <div style={{ display: 'flex', gap: 12, marginTop: 18 }}>
+          <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(0,229,255,0.12)', border: '1px solid rgba(0,229,255,0.5)', color: CYAN, fontSize: 24, fontWeight: 700 }}>
+            参与 {p.joined} / {p.roster}
+          </div>
+          <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(255,193,77,0.12)', border: '1px solid rgba(255,193,77,0.5)', color: '#FFC14D', fontSize: 24, fontWeight: 700 }}>
+            超线 {counts.over}
+          </div>
+          <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(61,220,151,0.12)', border: '1px solid rgba(61,220,151,0.5)', color: '#3DDC97', fontSize: 24, fontWeight: 700 }}>
+            达标 {p.passed}
+          </div>
+          <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(255,92,122,0.1)', border: '1px solid rgba(255,92,122,0.45)', color: '#FF5C7A', fontSize: 24, fontWeight: 700 }}>
+            逃课 {counts.absent}
+          </div>
         </div>
       </div>
 
-      {/* 地图图片 */}
+      {/* 地图 + 全员名单叠层 */}
       <div
         style={{
           position: 'absolute',
-          top: 400,
+          top: 392,
           left: 60,
           right: 60,
-          height: 660,
+          height: 700,
           borderRadius: 28,
           overflow: 'hidden',
           border: '2px solid rgba(0,229,255,0.45)',
@@ -164,106 +171,122 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
           style={{
             position: 'absolute',
             inset: 0,
-            background: 'linear-gradient(180deg, rgba(5,6,15,0.05) 35%, rgba(5,6,15,0.92) 100%)',
+            background: 'linear-gradient(180deg, rgba(5,6,15,0.0) 28%, rgba(5,6,15,0.55) 46%, rgba(5,6,15,0.94) 62%)',
           }}
         />
-        <div style={{ position: 'absolute', left: 30, bottom: 26, display: 'flex', gap: 14 }}>
-          <div
-            style={{
-              padding: '10px 22px',
-              borderRadius: 999,
-              background: 'rgba(0,229,255,0.14)',
-              border: '1px solid rgba(0,229,255,0.55)',
-              color: CYAN,
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            参与 {p.joined} / {p.roster}
+
+        {/* 已交作业名单：只有成绩，达标/超线带符号 */}
+        <div style={{ position: 'absolute', left: 24, right: 24, bottom: 18 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <div style={{ fontSize: 21, color: 'rgba(255,255,255,0.6)', letterSpacing: 2 }}>
+              已交作业 {p.submitted.length}
+            </div>
+            <div style={{ display: 'flex', gap: 12, fontSize: 18 }}>
+              <span style={{ color: '#FFC14D' }}>⚡ 超线</span>
+              <span style={{ color: '#3DDC97' }}>✓ 达标</span>
+              <span style={{ color: '#8FA3C0' }}>— 无基准</span>
+              <span style={{ color: '#FF5C7A' }}>✕ 未达标</span>
+            </div>
           </div>
-          <div
-            style={{
-              padding: '10px 22px',
-              borderRadius: 999,
-              background: 'rgba(61,220,151,0.14)',
-              border: '1px solid rgba(61,220,151,0.55)',
-              color: '#3DDC97',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            达标 {p.passed}
-          </div>
-          <div
-            style={{
-              padding: '10px 22px',
-              borderRadius: 999,
-              background: 'rgba(255,92,122,0.12)',
-              border: '1px solid rgba(255,92,122,0.5)',
-              color: '#FF5C7A',
-              fontSize: 26,
-              fontWeight: 700,
-            }}
-          >
-            逃课 {p.absent}
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', columnGap: 14, rowGap: 1 }}>
+            {p.submitted.map((m, i) => {
+              const s2 = STATUS[m.status] || STATUS.no_target;
+              const a = spring({ frame: frame - 30 - i * 0.9, fps, config: { damping: 26, stiffness: 150 } });
+              return (
+                <div
+                  key={m.name + i}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 6,
+                    padding: '4px 2px',
+                    borderBottom: '1px solid rgba(255,255,255,0.07)',
+                    opacity: a,
+                    transform: `translateY(${(1 - a) * 8}px)`,
+                  }}
+                >
+                  <span style={{ fontSize: 16, color: s2.color, width: 16, textAlign: 'center' }}>{s2.mark}</span>
+                  <span
+                    style={{
+                      flex: 1,
+                      fontSize: 18,
+                      fontWeight: 600,
+                      color: m.status === 'no_target' ? 'rgba(255,255,255,0.62)' : '#fff',
+                      whiteSpace: 'nowrap',
+                      overflow: 'hidden',
+                      textOverflow: 'ellipsis',
+                    }}
+                  >
+                    {m.name}
+                  </span>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: s2.color, fontVariantNumeric: 'tabular-nums' }}>
+                    {m.time}
+                  </span>
+                </div>
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* 前三名 */}
-      <div style={{ position: 'absolute', top: 1096, left: 60, right: 60, opacity: statsIn }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 24, color: 'rgba(255,255,255,0.5)', marginBottom: 10 }}>
-          <span>达标率</span>
+      {/* 达标率 */}
+      <div style={{ position: 'absolute', top: 1120, left: 60, right: 60, opacity: statsIn }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22, color: 'rgba(255,255,255,0.5)', marginBottom: 8 }}>
+          <span>达标率（按参与人数）</span>
           <span style={{ color: '#3DDC97' }}>{rate}%</span>
         </div>
-        <div style={{ height: 10, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-          <div style={{ width: `${barW}%`, height: '100%', background: 'linear-gradient(90deg, #00E5FF, #3DDC97)', boxShadow: '0 0 18px rgba(61,220,151,0.6)' }} />
+        <div style={{ height: 9, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+          <div style={{ width: `${barW}%`, height: '100%', background: 'linear-gradient(90deg, #00E5FF, #3DDC97)', boxShadow: '0 0 16px rgba(61,220,151,0.6)' }} />
         </div>
       </div>
 
-      <div style={{ position: 'absolute', top: 1176, left: 60, right: 60 }}>
-        <div style={{ fontSize: 26, color: 'rgba(255,255,255,0.5)', letterSpacing: 4, marginBottom: 18 }}>
-          TOP 3
-        </div>
+      {/* TOP3 */}
+      <div style={{ position: 'absolute', top: 1236, left: 60, right: 60 }}>
+        <div style={{ fontSize: 22, color: 'rgba(255,255,255,0.45)', letterSpacing: 4, marginBottom: 12 }}>TOP 3</div>
         {p.top.map((t, i) => {
           const s = spring({ frame: frame - 56 - i * 8, fps, config: { damping: 20, stiffness: 110 } });
-          const color = STATUS_COLOR[t.status] || '#fff';
+          const color = (STATUS[t.status] || STATUS.passed).color;
           return (
             <div
               key={t.name}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                padding: '20px 26px',
+                padding: '24px 26px',
                 marginBottom: 14,
-                borderRadius: 18,
+                borderRadius: 16,
                 background: 'rgba(255,255,255,0.045)',
                 borderLeft: `5px solid ${color}`,
                 opacity: s,
                 transform: `translateX(${(1 - s) * 60}px)`,
               }}
             >
-              <div style={{ width: 64, fontSize: 40, fontWeight: 900, color, fontStyle: 'italic' }}>#{i + 1}</div>
+              <div style={{ width: 62, fontSize: 38, fontWeight: 900, color, fontStyle: 'italic' }}>#{i + 1}</div>
               <div style={{ flex: 1, fontSize: 38, fontWeight: 700, color: '#fff' }}>{t.name}</div>
-              <div style={{ fontSize: 26, color: 'rgba(255,255,255,0.5)', marginRight: 18 }}>{t.line}</div>
+              <div style={{ fontSize: 22, color: 'rgba(255,255,255,0.45)', marginRight: 16 }}>{t.line}</div>
               <div style={{ fontSize: 40, fontWeight: 800, color, fontVariantNumeric: 'tabular-nums' }}>{t.time}</div>
             </div>
           );
         })}
       </div>
 
-      {/* 底部 */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 60,
-          bottom: 60,
-          fontSize: 24,
-          letterSpacing: 4,
-          color: 'rgba(255,255,255,0.45)',
-        }}
-      >
-        主演亲传弟子
+      <div style={{ position: 'absolute', left: 60, right: 60, bottom: 132 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 20, color: 'rgba(255,255,255,0.42)', marginBottom: 8 }}>
+          <span>主演亲传弟子</span>
+          <span>第 {p.index} / {p.total} 期</span>
+        </div>
+        <div style={{ height: 4, borderRadius: 999, background: 'rgba(255,255,255,0.08)' }}>
+          <div
+            style={{
+              width: `${(p.index / p.total) * 100}%`,
+              height: '100%',
+              borderRadius: 999,
+              background: `linear-gradient(90deg, ${CYAN}, ${MAGENTA})`,
+              boxShadow: `0 0 14px ${CYAN}66`,
+            }}
+          />
+        </div>
       </div>
 
       <AbsoluteFill
