@@ -65,7 +65,7 @@ export const Awards: React.FC = () => {
                 <div style={{ fontSize: 44, fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>{a.name}</div>
                 <div style={{ fontSize: 21, color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>{a.desc}</div>
               </div>
-              <div style={{ fontSize: 32, fontWeight: 800, color, textAlign: 'right' }}>{a.value}</div>
+              <div style={{ fontSize: 28, fontWeight: 800, color, textAlign: 'right' }}>{a.value}</div>
             </div>
           );
         })}
