@@ -92,6 +92,28 @@ export const IntroMaps: React.FC = () => {
         </div>
       )}
 
+      {/* 叠图阶段主标题 */}
+      {frame >= 94 && frame < 320 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 110,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: interpolate(frame, [96, 114], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+              * interpolate(frame, [296, 314], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(frame, [96, 118], [22, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+          }}
+        >
+          <div style={{ fontSize: 20, letterSpacing: 8, color: '#00E5FF' }}>YANMEN · WEEKLY MAP REPORT</div>
+          <div style={{ fontSize: 66, fontWeight: 900, color: '#fff', marginTop: 8, letterSpacing: 2, textShadow: '0 0 30px rgba(0,229,255,0.45)' }}>
+            <span style={{ color: '#FFC14D' }}>演门</span>年度周图任务汇总
+          </div>
+          <div style={{ width: 420, height: 3, margin: '18px auto 0', background: 'linear-gradient(90deg, transparent, #EC48FF, transparent)' }} />
+        </div>
+      )}
+
       {/* 卡片堆叠（此阶段不出现标题） */}
       <div style={{ position: 'absolute', inset: 0 }}>
         {ALL.map((m, i) => {
