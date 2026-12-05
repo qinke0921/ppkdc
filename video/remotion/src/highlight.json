@@ -371,7 +371,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:26.55",
      "status": "passed"
     },
@@ -527,7 +527,7 @@
      "status": "missed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:28.71",
      "line": "一线",
      "status": "passed"
@@ -545,7 +545,7 @@
      "status": "missed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:28.71",
      "status": "passed"
     },
@@ -691,7 +691,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:16.45",
      "line": "一线",
      "status": "over"
@@ -709,7 +709,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:16.45",
      "status": "over"
     },
@@ -908,7 +908,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:21.11",
      "status": "passed"
     },
@@ -1072,7 +1072,7 @@
      "status": "over"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:24.13",
      "status": "passed"
     },
@@ -1261,7 +1261,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:47.03",
      "status": "passed"
     },
@@ -1395,7 +1395,7 @@
      "status": "over"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:30.61",
      "status": "over"
     },
@@ -1445,7 +1445,7 @@
      "status": "passed"
     },
     {
-     "name": "Long",
+     "name": "蒸菜",
      "time": "1:31.97",
      "status": "over"
     },
@@ -1738,7 +1738,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:39.55",
      "status": "passed"
     },
@@ -1932,7 +1932,7 @@
      "status": "passed"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "0:57.35",
      "status": "passed"
     },
@@ -2166,7 +2166,7 @@
      "status": "passed"
     },
     {
-     "name": "Long",
+     "name": "蒸菜",
      "time": "1:30.45",
      "status": "over"
     },
@@ -2305,7 +2305,7 @@
      "status": "over"
     },
     {
-     "name": "林自翱",
+     "name": "零",
      "time": "1:00.68",
      "status": "over"
     },
@@ -2425,7 +2425,7 @@
    ]
   },
   {
-   "name": "林自翱",
+   "name": "零",
    "from": "二线",
    "to": "主力",
    "gain": 2,
@@ -2433,16 +2433,6 @@
     "二线",
     "一线",
     "主力"
-   ]
-  },
-  {
-   "name": "Long",
-   "from": "二线",
-   "to": "一线",
-   "gain": 1,
-   "path": [
-    "二线",
-    "一线"
    ]
   },
   {
@@ -2556,6 +2546,16 @@
    ]
   },
   {
+   "name": "蒸菜",
+   "from": "二线",
+   "to": "一线",
+   "gain": 1,
+   "path": [
+    "二线",
+    "一线"
+   ]
+  },
+  {
    "name": "空空",
    "from": "二线",
    "to": "一线",
@@ -2632,9 +2632,9 @@
   {
    "icon": "📈",
    "label": "进步之王",
-   "name": "林自翱 · 听风",
+   "name": "零 · 听风 · 整景儿",
    "value": "各升 2 档",
-   "desc": "林自翱 二线→主力　听风 三线→一线"
+   "desc": "零 二线→主力　听风 三线→一线　整景儿 娱乐→二线"
   },
   {
    "icon": "👑",
