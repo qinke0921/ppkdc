@@ -1,29 +1,40 @@
 {
-  "character": {
-    "cutout": "char-cutout.png",
-    "glow": "char-glow.png",
-    "sticker": "char-sticker.png",
-    "avatar": "avatar-round.png",
-    "source": "lead-character.jpg"
-  },
-  "keyvisual": {
-    "portrait": "keyvisual-9x16.png",
-    "landscape": "keyvisual-16x9.png"
-  },
-  "decor": {
-    "artCards": ["art-card-kart.png", "art-card-rabbit.png"],
-    "statCard": "stat-card.png",
-    "lowerThird": "lower-third.png",
-    "mapFrame": "map-frame.png",
-    "divider": "divider.png",
-    "palette": "palette.png"
-  },
-  "colors": {
-    "deep": "#0B0616",
-    "purple": "#552583",
-    "violet": "#9A9CEE",
-    "gold": "#FFC454",
-    "magenta": "#EC48FF",
-    "cyan": "#5CE1FF"
-  }
+ "character": {
+  "cutout": "char-cutout.png",
+  "glow": "char-glow.png",
+  "sticker": "char-sticker.png",
+  "avatar": "avatar-round.png",
+  "source": "lead-character.jpg",
+  "neon": "char-neon.png"
+ },
+ "keyvisual": {
+  "portrait": "keyvisual-9x16.png",
+  "landscape": "keyvisual-16x9.png",
+  "neonPortrait": "neon-9x16.png",
+  "neonLandscape": "neon-16x9.png"
+ },
+ "decor": {
+  "artCards": [
+   "art-card-kart.png",
+   "art-card-rabbit.png"
+  ],
+  "statCard": "stat-card.png",
+  "lowerThird": "lower-third.png",
+  "mapFrame": "map-frame.png",
+  "divider": "divider.png",
+  "palette": "palette.png"
+ },
+ "colors": {
+  "deep": "#0B0616",
+  "purple": "#552583",
+  "violet": "#9A9CEE",
+  "gold": "#FFC454",
+  "magenta": "#EC48FF",
+  "cyan": "#5CE1FF"
+ },
+ "maps": {
+  "dir": "maps/",
+  "manifest": "maps/maps.json",
+  "contactSheet": "maps/_contact-sheet.png"
+ }
 }
