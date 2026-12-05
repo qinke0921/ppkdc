@@ -73,12 +73,14 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
   const gridOpacity = interpolate(frame, [0, 20], [0, 1], { extrapolateRight: 'clamp' });
 
   const headIn = spring({ frame: frame - 4, fps, config: { damping: 200 } });
-  const imgIn = spring({ frame: frame - 14, fps, config: { damping: 18, stiffness: 90 } });
+  const imgIn = spring({ frame: frame - 12, fps, config: { damping: 18, stiffness: 90 } });
   const imgScale = interpolate(frame, [14, 150], [1.1, 1.0], { extrapolateRight: 'clamp' });
   const imgOpacity = interpolate(imgIn, [0, 1], [0, 1]);
 
-  const statsIn = spring({ frame: frame - 104, fps, config: { damping: 200 } });
-  const rate = p.joined ? Math.round((p.passed / p.joined) * 100) : 0;
+  const statsIn = spring({ frame: frame - 84, fps, config: { damping: 200 } });
+  // 达标 = 达标 + 超线（超线也算达标）
+  const passedTotal = p.passed + p.submitted.filter((m) => m.status === 'over').length;
+  const rate = p.roster ? Math.round((passedTotal / p.roster) * 100) : 0;
   const barW = interpolate(statsIn, [0, 1], [0, rate]);
 
   const counts = {
@@ -142,7 +144,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
             超线 {counts.over}
           </div>
           <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(61,220,151,0.12)', border: '1px solid rgba(61,220,151,0.5)', color: '#3DDC97', fontSize: 24, fontWeight: 700 }}>
-            达标 {p.passed}
+            达标 {passedTotal}
           </div>
           <div style={{ padding: '8px 20px', borderRadius: 999, background: 'rgba(255,92,122,0.1)', border: '1px solid rgba(255,92,122,0.45)', color: '#FF5C7A', fontSize: 24, fontWeight: 700 }}>
             逃课 {counts.absent}
@@ -192,7 +194,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', columnGap: 14, rowGap: 1 }}>
             {p.submitted.map((m, i) => {
               const s2 = STATUS[m.status] || STATUS.no_target;
-              const a = spring({ frame: frame - 30 - i * 0.9, fps, config: { damping: 26, stiffness: 150 } });
+              const a = spring({ frame: frame - 24 - i * 0.9, fps, config: { damping: 26, stiffness: 150 } });
               return (
                 <div
                   key={m.name + i}
@@ -233,7 +235,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
       {/* 达标率 */}
       <div style={{ position: 'absolute', top: 1120, left: 60, right: 60, opacity: statsIn }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 22, color: 'rgba(255,255,255,0.5)', marginBottom: 8 }}>
-          <span>达标率（按参与人数）</span>
+          <span>达标率（占总人数 {p.roster} 人）</span>
           <span style={{ color: '#3DDC97' }}>{rate}%</span>
         </div>
         <div style={{ height: 9, borderRadius: 999, background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
@@ -245,7 +247,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
       <div style={{ position: 'absolute', top: 1236, left: 60, right: 60 }}>
         <div style={{ fontSize: 22, color: 'rgba(255,255,255,0.45)', letterSpacing: 4, marginBottom: 12 }}>TOP 3</div>
         {p.top.map((t, i) => {
-          const s = spring({ frame: frame - 56 - i * 8, fps, config: { damping: 20, stiffness: 110 } });
+          const s = spring({ frame: frame - 46 - i * 8, fps, config: { damping: 20, stiffness: 110 } });
           const color = (STATUS[t.status] || STATUS.passed).color;
           return (
             <div
