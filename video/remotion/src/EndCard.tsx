@@ -62,7 +62,7 @@ export const EndCard: React.FC = () => {
             textShadow: `0 0 34px ${CYAN}88, 0 0 70px ${MAGENTA}44`,
           }}
         >
-          演门 140+ 大家庭
+          演门大家庭
         </div>
       </div>
 

@@ -3,282 +3,376 @@
   "index": 1,
   "mapName": "宙斯城",
   "image": "assets/maps/宙斯城.jpg",
-  "dateRange": "2025.11.10 - 11.16"
+  "dateRange": "2025.11.10 - 11.16",
+  "pass": 9,
+  "roster": 18
  },
  {
   "index": 2,
   "mapName": "城镇高速公路",
   "image": "assets/maps/城镇高速公路.jpg",
-  "dateRange": "2025.11.17 - 11.23"
+  "dateRange": "2025.11.17 - 11.23",
+  "pass": 26,
+  "roster": 27
  },
  {
   "index": 3,
   "mapName": "被遗忘的记忆",
   "image": "assets/maps/被遗忘的记忆.jpg",
-  "dateRange": "2025.11.24 - 11.30"
+  "dateRange": "2025.11.24 - 11.30",
+  "pass": 11,
+  "roster": 28
  },
  {
   "index": 4,
   "mapName": "铃鹿赛道",
   "image": "assets/maps/铃鹿赛道.jpg",
-  "dateRange": "2025.12.01 - 12.07"
+  "dateRange": "2025.12.01 - 12.07",
+  "pass": 22,
+  "roster": 31
  },
  {
   "index": 5,
   "mapName": "海盗宝藏迷宫",
   "image": "assets/maps/海盗宝藏迷宫.jpg",
-  "dateRange": "2025.12.08 - 12.14"
+  "dateRange": "2025.12.08 - 12.14",
+  "pass": 14,
+  "roster": 32
  },
  {
   "index": 6,
   "mapName": "沉睡森林巨人",
   "image": "assets/maps/沉睡森林巨人.jpg",
-  "dateRange": "2025.12.15 - 12.21"
+  "dateRange": "2025.12.15 - 12.21",
+  "pass": 27,
+  "roster": 37
  },
  {
   "index": 7,
   "mapName": "幽暗峡谷",
   "image": "assets/maps/幽暗峡谷.jpg",
-  "dateRange": "2025.12.22 - 12.28"
+  "dateRange": "2025.12.22 - 12.28",
+  "pass": 7,
+  "roster": 37
  },
  {
   "index": 8,
   "mapName": "城镇命运之桥",
   "image": "assets/maps/城镇命运之桥.jpg",
-  "dateRange": "2025.12.29 - 01.04"
+  "dateRange": "2025.12.29 - 01.04",
+  "pass": 16,
+  "roster": 39
  },
  {
   "index": 9,
   "mapName": "漩涡",
   "image": "assets/maps/漩涡.jpg",
-  "dateRange": "2025.01.05 - 01.11"
+  "dateRange": "2025.01.05 - 01.11",
+  "pass": 24,
+  "roster": 40
  },
  {
   "index": 10,
   "mapName": "纽约狂飙",
   "image": "assets/maps/纽约狂飙.jpg",
-  "dateRange": "2025.01.11 - 01.17"
+  "dateRange": "2025.01.11 - 01.17",
+  "pass": 30,
+  "roster": 44
  },
  {
   "index": 11,
   "mapName": "矿山冶炼厂",
   "image": "assets/maps/矿山冶炼厂.jpg",
-  "dateRange": "2025.01.18 - 01.24"
+  "dateRange": "2025.01.18 - 01.24",
+  "pass": 3,
+  "roster": 44
  },
  {
   "index": 12,
   "mapName": "神殿",
   "image": "assets/maps/神殿.jpg",
-  "dateRange": "2026.01.26 - 02.01"
+  "dateRange": "2026.01.26 - 02.01",
+  "pass": 16,
+  "roster": 45
  },
  {
   "index": 13,
   "mapName": "迪拜富人区",
   "image": "assets/maps/迪拜富人区.jpg",
-  "dateRange": "2026.02.02 - 02.08"
+  "dateRange": "2026.02.02 - 02.08",
+  "pass": 5,
+  "roster": 45
  },
  {
   "index": 14,
   "mapName": "动感首尔",
   "image": "assets/maps/动感首尔.jpg",
-  "dateRange": "2026.03.16 - 03.22"
+  "dateRange": "2026.03.16 - 03.22",
+  "pass": 16,
+  "roster": 48
  },
  {
   "index": 15,
   "mapName": "幽暗峡谷",
   "image": "assets/maps/幽暗峡谷.jpg",
-  "dateRange": "2026.03.23 - 03.29"
+  "dateRange": "2026.03.23 - 03.29",
+  "pass": 0,
+  "roster": 48
  },
  {
   "index": 16,
   "mapName": "矿山盘旋电车轨道",
   "image": "assets/maps/矿山盘旋电车轨道.jpg",
-  "dateRange": "2026.03.31 - 04.06"
+  "dateRange": "2026.03.31 - 04.06",
+  "pass": 20,
+  "roster": 49
  },
  {
   "index": 17,
   "mapName": "黄金坐标",
   "image": "assets/maps/黄金坐标.jpg",
-  "dateRange": "2026.04.06 - 04.12"
+  "dateRange": "2026.04.06 - 04.12",
+  "pass": 24,
+  "roster": 52
  },
  {
   "index": 18,
   "mapName": "矿山曲折滑坡",
   "image": "assets/maps/矿山曲折滑坡.jpg",
-  "dateRange": "2026.04.13 - 04.19"
+  "dateRange": "2026.04.13 - 04.19",
+  "pass": 18,
+  "roster": 52
  },
  {
   "index": 19,
   "mapName": "地平线",
   "image": "assets/maps/地平线.jpg",
-  "dateRange": "2026.04.20 - 04.26"
+  "dateRange": "2026.04.20 - 04.26",
+  "pass": 15,
+  "roster": 53
  },
  {
   "index": 20,
   "mapName": "秘密通道",
   "image": "assets/maps/秘密通道.jpg",
-  "dateRange": "2026.04.27 - 05.03"
+  "dateRange": "2026.04.27 - 05.03",
+  "pass": 8,
+  "roster": 53
  },
  {
   "index": 21,
   "mapName": "太空惊恐高架",
   "image": "assets/maps/太空惊恐高架.jpg",
-  "dateRange": "2026.05.04 - 05.10"
+  "dateRange": "2026.05.04 - 05.10",
+  "pass": 25,
+  "roster": 56
  },
  {
   "index": 22,
   "mapName": "釜山之夜",
   "image": "assets/maps/釜山之夜.jpg",
-  "dateRange": "2026.05.11 - 05.17"
+  "dateRange": "2026.05.11 - 05.17",
+  "pass": 25,
+  "roster": 59
  },
  {
   "index": 23,
   "mapName": "大海盗船长",
   "image": "assets/maps/大海盗船长.jpg",
-  "dateRange": "2026.05.18 - 05.24"
+  "dateRange": "2026.05.18 - 05.24",
+  "pass": 0,
+  "roster": 59
  },
  {
   "index": 24,
   "mapName": "浮空要塞",
   "image": "assets/maps/浮空要塞.jpg",
-  "dateRange": "2026.05.25 - 05.31"
+  "dateRange": "2026.05.25 - 05.31",
+  "pass": 29,
+  "roster": 61
  },
  {
   "index": 25,
   "mapName": "云中峡谷",
   "image": "assets/maps/云中峡谷.jpg",
-  "dateRange": "2026.06.01 - 06.07"
+  "dateRange": "2026.06.01 - 06.07",
+  "pass": 8,
+  "roster": 62
  },
  {
   "index": 26,
   "mapName": "遗忘孤城",
   "image": "assets/maps/遗忘孤城.jpg",
-  "dateRange": "2026.06.08 - 06.14"
+  "dateRange": "2026.06.08 - 06.14",
+  "pass": 19,
+  "roster": 62
  },
  {
   "index": 27,
   "mapName": "繁荣都市",
   "image": "assets/maps/繁荣都市.jpg",
-  "dateRange": "2026.06.15 - 06.21"
+  "dateRange": "2026.06.15 - 06.21",
+  "pass": 5,
+  "roster": 62
  },
  {
   "index": 28,
   "mapName": "恐龙决斗场",
   "image": "assets/maps/恐龙决斗场.jpg",
-  "dateRange": "2026.06.22 - 06.28"
+  "dateRange": "2026.06.22 - 06.28",
+  "pass": 25,
+  "roster": 63
  },
  {
   "index": 29,
   "mapName": "意大利比萨斜塔",
   "image": "assets/maps/意大利比萨斜塔.jpg",
-  "dateRange": "2026.06.29 - 07.05"
+  "dateRange": "2026.06.29 - 07.05",
+  "pass": 28,
+  "roster": 67
  },
  {
   "index": 30,
   "mapName": "景德大道",
   "image": "assets/maps/景德大道.jpg",
-  "dateRange": "2026.07.06 - 07.12"
+  "dateRange": "2026.07.06 - 07.12",
+  "pass": 26,
+  "roster": 67
  },
  {
   "index": 31,
   "mapName": "巡逻路逆行",
   "image": "assets/maps/巡逻路逆行.jpg",
-  "dateRange": "2026.07.13 - 07.19"
+  "dateRange": "2026.07.13 - 07.19",
+  "pass": 16,
+  "roster": 67
  },
  {
   "index": 32,
   "mapName": "太空蜿蜒跑道",
   "image": "assets/maps/太空蜿蜒跑道.jpg",
-  "dateRange": "2026.07.20 - 07.26"
+  "dateRange": "2026.07.20 - 07.26",
+  "pass": 7,
+  "roster": 68
  },
  {
   "index": 33,
   "mapName": "神秘研究所",
   "image": "assets/maps/神秘研究所.jpg",
-  "dateRange": "2026.07.27 - 08.02"
+  "dateRange": "2026.07.27 - 08.02",
+  "pass": 14,
+  "roster": 68
  },
  {
   "index": 34,
   "mapName": "龙之运河",
   "image": "assets/maps/龙之运河.jpg",
-  "dateRange": "2026.08.03 - 08.09"
+  "dateRange": "2026.08.03 - 08.09",
+  "pass": 0,
+  "roster": 68
  },
  {
   "index": 35,
   "mapName": "巨大炼油厂",
   "image": "assets/maps/巨大炼油厂.jpg",
-  "dateRange": "2026.08.10 - 08.16"
+  "dateRange": "2026.08.10 - 08.16",
+  "pass": 18,
+  "roster": 69
  },
  {
   "index": 36,
   "mapName": "海底神殿",
   "image": "assets/maps/海底神殿.jpg",
-  "dateRange": "2026.08.17 - 08.23"
+  "dateRange": "2026.08.17 - 08.23",
+  "pass": 20,
+  "roster": 69
  },
  {
   "index": 37,
   "mapName": "龙之遗迹",
   "image": "assets/maps/龙之遗迹.jpg",
-  "dateRange": "2026.08.24 - 08.30"
+  "dateRange": "2026.08.24 - 08.30",
+  "pass": 32,
+  "roster": 69
  },
  {
   "index": 38,
   "mapName": "海盗绝壁海湾",
   "image": "assets/maps/海盗绝壁海湾.jpg",
-  "dateRange": "2026.08.31 - 09.06"
+  "dateRange": "2026.08.31 - 09.06",
+  "pass": 20,
+  "roster": 69
  },
  {
   "index": 39,
   "mapName": "森林发夹",
   "image": "assets/maps/森林发夹.jpg",
-  "dateRange": "2026.09.07 - 09.13"
+  "dateRange": "2026.09.07 - 09.13",
+  "pass": 12,
+  "roster": 78
  },
  {
   "index": 40,
   "mapName": "沙漠旋转工地",
   "image": "assets/maps/沙漠旋转工地.jpg",
-  "dateRange": "2026.09.14 - 09.20"
+  "dateRange": "2026.09.14 - 09.20",
+  "pass": 9,
+  "roster": 78
  },
  {
   "index": 41,
   "mapName": "英特拉格斯",
   "image": "assets/maps/英特拉格斯.jpg",
-  "dateRange": "2026.09.21 - 09.27"
+  "dateRange": "2026.09.21 - 09.27",
+  "pass": 27,
+  "roster": 81
  },
  {
   "index": 42,
   "mapName": "大城堡秘密地下室",
   "image": "assets/maps/大城堡秘密地下室.jpg",
-  "dateRange": "2026.09.28 - 10.11"
+  "dateRange": "2026.09.28 - 10.11",
+  "pass": 6,
+  "roster": 81
  },
  {
   "index": 43,
   "mapName": "绝望之地下墓穴",
   "image": "assets/maps/绝望之地下墓穴.jpg",
-  "dateRange": "2026.10.11 - 10.18"
+  "dateRange": "2026.10.11 - 10.18",
+  "pass": 1,
+  "roster": 82
  },
  {
   "index": 44,
   "mapName": "黄山赛道",
   "image": "assets/maps/黄山赛道.jpg",
-  "dateRange": "2026.10.19 - 10.25"
+  "dateRange": "2026.10.19 - 10.25",
+  "pass": 31,
+  "roster": 83
  },
  {
   "index": 45,
   "mapName": "海盗宝藏迷宫",
   "image": "assets/maps/海盗宝藏迷宫.jpg",
-  "dateRange": "2026.10.26 - 11.01"
+  "dateRange": "2026.10.26 - 11.01",
+  "pass": 5,
+  "roster": 88
  },
  {
   "index": 46,
   "mapName": "城镇公路",
   "image": "assets/maps/城镇公路.jpg",
-  "dateRange": "2026.11.03 - 11.09"
+  "dateRange": "2026.11.03 - 11.09",
+  "pass": 31,
+  "roster": 88
  },
  {
   "index": 47,
   "mapName": "圣诞秘密空间",
   "image": "assets/maps/圣诞秘密空间.jpg",
-  "dateRange": "2026.11.10 - 11.16"
+  "dateRange": "2026.11.10 - 11.16",
+  "pass": 23,
+  "roster": 94
  }
 ]

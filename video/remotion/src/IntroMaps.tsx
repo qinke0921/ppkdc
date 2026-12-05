@@ -6,7 +6,7 @@ const CYAN = '#00E5FF';
 const MAGENTA = '#FF2BD6';
 const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
-type W = { index: number; mapName: string; image: string; dateRange: string };
+type W = { index: number; mapName: string; image: string; dateRange: string; pass: number; roster: number };
 const ALL = mapsRaw as unknown as W[];
 
 const STEP = 9;          // 每张 0.3 秒
@@ -56,20 +56,21 @@ export const IntroMaps: React.FC = () => {
         {ALL.map((m, i) => {
           const appear = START + i * STEP;
           if (frame < appear) return null;
-          const s = spring({ frame: frame - appear, fps, config: { damping: 24, stiffness: 110 } });
+          const pop = spring({ frame: frame - appear, fps, config: { damping: 24, stiffness: 110 } });
+          const s = interpolate(frame, [appear, appear + 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
           const sx = (seeded(i, 1) - 0.5) * 44;
           const sy = i * 16;
           const rot = (seeded(i, 3) - 0.5) * 7;
 
           const col = i % cols;
           const row = Math.floor(i / cols);
-          const gx = (col - (cols - 1) / 2) * 150;
-          const gy = 470 + row * 92;
+          const gx = (col - (cols - 1) / 2) * 140;
+          const gy = 470 + row * 84;
 
           const x = interpolate(fan, [0, 1], [sx, gx]);
           const y = interpolate(fan, [0, 1], [470 + sy, gy]);
           const r = interpolate(fan, [0, 1], [rot, 0]);
-          const sc = interpolate(fan, [0, 1], [1, 0.18]);
+          const sc = interpolate(fan, [0, 1], [1, 0.17]);
 
           return (
             <div
@@ -78,10 +79,11 @@ export const IntroMaps: React.FC = () => {
                 position: 'absolute',
                 left: '50%',
                 top: 0,
+                transformOrigin: 'top center',
                 width: 660,
                 height: 405,
                 marginLeft: -330,
-                transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sc})`,
+                transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${sc * (0.94 + 0.06 * pop)})`,
                 opacity: s,
                 borderRadius: 20,
                 overflow: 'hidden',
@@ -91,6 +93,30 @@ export const IntroMaps: React.FC = () => {
               }}
             >
               <Img src={staticFile(m.image)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  padding: '16px 22px 18px',
+                  background: 'linear-gradient(180deg, rgba(5,6,15,0) 0%, rgba(5,6,15,0.88) 55%, rgba(5,6,15,0.97) 100%)',
+                  display: 'flex',
+                  alignItems: 'flex-end',
+                  justifyContent: 'space-between',
+                }}
+              >
+                <div>
+                  <div style={{ fontSize: 34, fontWeight: 900, color: '#fff' }}>{m.mapName}</div>
+                  <div style={{ fontSize: 20, color: CYAN, marginTop: 2 }}>
+                    第 {m.index} 期 · {m.dateRange}
+                  </div>
+                </div>
+                <div style={{ textAlign: 'right' }}>
+                  <div style={{ fontSize: 26, fontWeight: 800, color: '#FFC14D' }}>{m.pass}/{m.roster}</div>
+                  <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }}>达标/名单</div>
+                </div>
+              </div>
             </div>
           );
         })}
@@ -119,6 +145,59 @@ export const IntroMaps: React.FC = () => {
               }}
             />
           </div>
+        </div>
+      )}
+
+      {/* 汇聚边框 */}
+      {frame > FAN_AT + 10 && (
+        <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+          <defs>
+            <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stopColor={CYAN} />
+              <stop offset="50%" stopColor={MAGENTA} />
+              <stop offset="100%" stopColor="#FFC14D" />
+            </linearGradient>
+            <filter id="borderGlow" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur stdDeviation="6" result="b" />
+              <feMerge>
+                <feMergeNode in="b" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <rect
+            x={196}
+            y={448}
+            width={688}
+            height={884}
+            rx={26}
+            fill="none"
+            stroke="url(#borderGrad)"
+            strokeWidth={3}
+            filter="url(#borderGlow)"
+            strokeDasharray={2 * (688 + 884)}
+            strokeDashoffset={interpolate(frame, [FAN_AT + 14, FAN_AT + 54], [2 * (688 + 884), 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
+            opacity={0.9}
+          />
+        </svg>
+      )}
+
+      {/* 汇聚说明 */}
+      {frame > FAN_AT + 40 && (
+        <div
+          style={{
+            position: 'absolute',
+            left: 0,
+            right: 0,
+            top: 1368,
+            textAlign: 'center',
+            opacity: interpolate(frame, [FAN_AT + 44, FAN_AT + 66], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+          }}
+        >
+          <div style={{ fontSize: 40, fontWeight: 900, color: '#fff', letterSpacing: 2 }}>
+            47 期，汇聚成<span style={{ color: '#FFC14D' }}>演门</span>
+          </div>
+          <div style={{ fontSize: 20, color: 'rgba(190,230,255,0.6)', letterSpacing: 6, marginTop: 8 }}>ALL MAPS · ALL MEMORIES</div>
         </div>
       )}
 
