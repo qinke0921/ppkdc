@@ -1,5 +1,5 @@
 {
- "real": 23,
+ "real": 35,
  "total": 45,
  "maps": [
   {
@@ -10,7 +10,7 @@
   {
    "name": "城镇高速公路",
    "file": "城镇高速公路.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "被遗忘的记忆",
@@ -20,7 +20,7 @@
   {
    "name": "铃鹿赛道",
    "file": "铃鹿赛道.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "海盗宝藏迷宫",
@@ -40,7 +40,7 @@
   {
    "name": "城镇命运之桥",
    "file": "城镇命运之桥.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "漩涡",
@@ -65,7 +65,7 @@
   {
    "name": "迪拜富人区",
    "file": "迪拜富人区.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "动感首尔",
@@ -115,7 +115,7 @@
   {
    "name": "浮空要塞",
    "file": "浮空要塞.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "云中峡谷",
@@ -125,7 +125,7 @@
   {
    "name": "遗忘孤城",
    "file": "遗忘孤城.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "繁荣都市",
@@ -135,7 +135,7 @@
   {
    "name": "恐龙决斗场",
    "file": "恐龙决斗场.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "意大利比萨斜塔",
@@ -160,12 +160,12 @@
   {
    "name": "神秘研究所",
    "file": "神秘研究所.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "龙之运河",
    "file": "龙之运河.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "巨大炼油厂",
@@ -175,17 +175,17 @@
   {
    "name": "海底神殿",
    "file": "海底神殿.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "龙之遗迹",
    "file": "龙之遗迹.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "海盗绝壁海湾",
    "file": "海盗绝壁海湾.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "森林发夹",
