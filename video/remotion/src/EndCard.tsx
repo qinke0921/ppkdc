@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 const CYAN = '#00E5FF';
 const MAGENTA = '#FF2BD6';
@@ -18,6 +18,7 @@ export const EndCard: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: '#05060F', fontFamily: FONT, overflow: 'hidden' }}>
+      <Audio src={staticFile('sfx/thump.wav')} volume={0.22} />
       <AbsoluteFill
         style={{
           background: 'radial-gradient(circle at 50% 38%, rgba(90,30,160,0.6) 0%, rgba(8,5,20,0.96) 55%, #05060F 100%)',

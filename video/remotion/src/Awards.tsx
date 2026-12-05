@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import data from './highlight.json';
 
 const CYAN = '#00E5FF';
@@ -18,6 +18,12 @@ export const Awards: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: '#05060F', fontFamily: FONT, overflow: 'hidden' }}>
+      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.12} />
+      {data.awards.map((a, i) => (
+        <Sequence key={a.label} from={26 + i * 14} durationInFrames={8}>
+          <Audio src={staticFile('sfx/tick.wav')} volume={0.09} />
+        </Sequence>
+      ))}
       <AbsoluteFill
         style={{
           background: 'radial-gradient(circle at 50% 25%, rgba(80,26,140,0.6) 0%, rgba(8,5,20,0.96) 55%, #05060F 100%)',

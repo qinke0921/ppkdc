@@ -1,12 +1,14 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Audio,
   Img,
   interpolate,
   spring,
   staticFile,
   useCurrentFrame,
   useVideoConfig,
+  staticFile,
 } from 'remotion';
 
 const CYAN = '#00E5FF';
@@ -91,6 +93,7 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
 
   return (
     <AbsoluteFill style={{ background: '#05060F', fontFamily: FONT, overflow: 'hidden' }}>
+      <Audio src={staticFile('sfx/whoosh.wav')} volume={0.1} />
       <AbsoluteFill
         style={{
           background: 'radial-gradient(circle at 50% 30%, rgba(70,24,130,0.55) 0%, rgba(8,5,20,0.96) 55%, #05060F 100%)',

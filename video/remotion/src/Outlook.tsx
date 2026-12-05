@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { AbsoluteFill, Audio, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 
 const CYAN = '#00E5FF';
 const GOLD = '#FFC14D';
@@ -48,6 +48,7 @@ export const Outlook: React.FC = () => {
 
   return (
     <AbsoluteFill style={{ background: '#04050C', fontFamily: FONT, overflow: 'hidden' }}>
+      <Audio src={staticFile('sfx/riser.wav')} volume={0.22} />
       <AbsoluteFill
         style={{
           background: 'radial-gradient(circle at 50% 42%, rgba(80,24,140,0.55) 0%, rgba(6,4,16,0.97) 58%, #04050C 100%)',
