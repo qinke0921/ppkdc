@@ -68,30 +68,6 @@ export const IntroMaps: React.FC = () => {
       )}
 
       {/* 开场主标题 */}
-      {frame < 44 && (
-        <div
-          style={{
-            position: 'absolute',
-            top: 860,
-            left: 0,
-            right: 0,
-            textAlign: 'center',
-            opacity: interpolate(frame, [4, 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
-              * interpolate(frame, [30, 42], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
-            transform: `translateY(${interpolate(frame, [4, 20], [24, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
-          }}
-        >
-          <div style={{ fontSize: 58, fontWeight: 900, color: '#FFC14D', letterSpacing: 6, textShadow: `0 0 30px rgba(255,193,77,0.45)` }}>
-            主演亲传弟子
-          </div>
-          <div style={{ fontSize: 40, fontWeight: 700, color: '#fff', letterSpacing: 3, marginTop: 16 }}>
-            2025 — 2026 年度总结
-          </div>
-          <div style={{ width: 260, height: 3, margin: '22px auto 0', background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
-        </div>
-      )}
-
-      {/* 开场主标题 */}
       {frame < 100 && (
         <div
           style={{
