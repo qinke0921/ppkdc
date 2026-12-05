@@ -1,6 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
-import { IntroMaps } from './IntroMaps';
+import { IntroMaps, INTRO_LEN } from './IntroMaps';
 import { Awards } from './Awards';
 import { LineChanges } from './LineChanges';
 import { WeekRecap, WeekRecapProps } from './WeekRecap';
@@ -11,7 +11,7 @@ import dataRaw from './highlight.json';
 const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
 const weeks = data.weeks;
 
-const INTRO = 320;
+const INTRO = INTRO_LEN;
 const AWARDS = 200;
 const LINES = 180;
 const WEEK = 120;
