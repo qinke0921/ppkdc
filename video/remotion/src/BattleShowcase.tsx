@@ -7,16 +7,23 @@ const MAGENTA = '#FF2BD6';
 const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 
 const SHOTS = [
-  { src: 'assets/battle-1.jpg', map: '秘密机关的威胁', time: '1:39.54' },
-  { src: 'assets/battle-2.jpg', map: '神殿', time: '1:58.59' },
+  { src: 'assets/battle-1.jpg', map: '秘密机关的威胁', time: '1:39.83', rank: 2 },
+  { src: 'assets/battle-2.jpg', map: '神殿', time: '1:58.59', rank: 1 },
 ];
 
 const BEAT = 150;
 export const BATTLE_LEN = BEAT * SHOTS.length;
 
 // 名单区域（相对坐标，0-1）
-const NAME_BOX = { left: 0.222, top: 0.29, width: 0.30, height: 0.71 };
-const ROW1 = { left: 0.035, top: 0.195, width: 0.93, height: 0.09 };
+const NAME_COL = { left: 0.222, width: 0.30 };
+const ROW_H = 0.093;
+const ROW_TOP = 0.192;
+
+// 每张图：高亮第几名、需要打码的行
+const MASKS: number[][] = [
+  [1, 3, 4, 5, 6, 7, 8], // 第一张：第一名也要打码，第二名高亮
+  [2, 3, 4, 5, 6, 7, 8], // 第二张：第一名高亮
+];
 
 export const BattleShowcase: React.FC = () => {
   const frame = useCurrentFrame();
@@ -58,28 +65,31 @@ export const BattleShowcase: React.FC = () => {
               <div style={{ position: 'absolute', inset: 0, borderRadius: 18, overflow: 'hidden', transform: `scale(${scale})`, border: '1px solid rgba(0,229,255,0.3)', boxShadow: '0 20px 60px rgba(0,0,0,0.55)' }}>
                 <Img src={staticFile(s.src)} style={{ width: '100%', height: '100%', display: 'block' }} />
 
-                {/* 其余人名字打码 */}
-                <div
-                  style={{
-                    position: 'absolute',
-                    left: `${NAME_BOX.left * 100}%`,
-                    top: `${NAME_BOX.top * 100}%`,
-                    width: `${NAME_BOX.width * 100}%`,
-                    height: `${NAME_BOX.height * 100}%`,
-                    backdropFilter: 'blur(8px)',
-                    WebkitBackdropFilter: 'blur(8px)',
-                    background: 'rgba(12,10,26,0.18)',
-                  }}
-                />
+                {/* 指定行打码 */}
+                {MASKS[i].map((row) => (
+                  <div
+                    key={row}
+                    style={{
+                      position: 'absolute',
+                      left: `${NAME_COL.left * 100}%`,
+                      top: `${(ROW_TOP + (row - 1) * ROW_H) * 100}%`,
+                      width: `${NAME_COL.width * 100}%`,
+                      height: `${ROW_H * 100}%`,
+                      backdropFilter: 'blur(8px)',
+                      WebkitBackdropFilter: 'blur(8px)',
+                      background: 'rgba(12,10,26,0.16)',
+                    }}
+                  />
+                ))}
 
-                {/* 第一行高亮 */}
+                {/* 高亮行 */}
                 <div
                   style={{
                     position: 'absolute',
-                    left: `${ROW1.left * 100}%`,
-                    top: `${ROW1.top * 100}%`,
-                    width: `${ROW1.width * 100}%`,
-                    height: `${ROW1.height * 100}%`,
+                    left: 0.035 * 100 + '%',
+                    top: `${(ROW_TOP + (s.rank - 1) * ROW_H) * 100}%`,
+                    width: 0.93 * 100 + '%',
+                    height: `${ROW_H * 100}%`,
                     border: `3px solid ${GOLD}`,
                     borderRadius: 10,
                     boxShadow: `0 0 26px ${GOLD}88, inset 0 0 26px ${GOLD}22`,
@@ -92,7 +102,7 @@ export const BattleShowcase: React.FC = () => {
                   芒果Shun <span style={{ color: GOLD }}>{s.time}</span>
                 </div>
                 <div style={{ fontSize: 24, color: 'rgba(190,230,255,0.75)', marginTop: 6 }}>
-                  {s.map} · 第 1 名
+                  {s.map} · 第 {s.rank} 名
                 </div>
               </div>
             </div>
@@ -102,9 +112,6 @@ export const BattleShowcase: React.FC = () => {
 
       <div style={{ position: 'absolute', left: 0, right: 0, bottom: 420, textAlign: 'center' }}>
         <div style={{ fontSize: 46, fontWeight: 900, color: '#fff', letterSpacing: 2 }}>
-          两场比赛 · <span style={{ color: GOLD }}>两次第一</span>
-        </div>
-        <div style={{ fontSize: 26, color: 'rgba(190,230,255,0.7)', marginTop: 12, letterSpacing: 3 }}>
           shun 用成绩说话
         </div>
       </div>
