@@ -4,6 +4,7 @@ import { Sample } from './Sample';
 import { WeekRecap } from './WeekRecap';
 import { FullVideo } from './FullVideo';
 import { EndCard } from './EndCard';
+import { Highlight } from './Highlight';
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -70,6 +71,15 @@ export const RemotionRoot: React.FC = () => {
         id="EndCard"
         component={EndCard}
         durationInFrames={120}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{}}
+      />
+      <Composition
+        id="Highlight"
+        component={Highlight}
+        durationInFrames={1680}
         fps={30}
         width={1080}
         height={1920}

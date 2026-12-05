@@ -1,0 +1,1086 @@
+{
+ "weeks": [
+  {
+   "index": 2,
+   "total": 47,
+   "mapName": "城镇高速公路",
+   "dateRange": "2025.11.17 - 11.23",
+   "difficulty": "R",
+   "image": "assets/maps/城镇高速公路.jpg",
+   "joined": 26,
+   "roster": 27,
+   "passed": 15,
+   "absent": 1,
+   "top": [
+    {
+     "name": "小松",
+     "time": "1:29.47",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "初夏",
+     "time": "1:29.55",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:29.77",
+     "line": "主力",
+     "status": "passed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "小松",
+     "time": "1:29.47",
+     "status": "passed"
+    },
+    {
+     "name": "初夏",
+     "time": "1:29.55",
+     "status": "passed"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:29.77",
+     "status": "passed"
+    },
+    {
+     "name": "玉米肠",
+     "time": "1:29.93",
+     "status": "passed"
+    },
+    {
+     "name": "橘哥",
+     "time": "1:30.35",
+     "status": "passed"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:30.41",
+     "status": "passed"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:30.55",
+     "status": "passed"
+    },
+    {
+     "name": "虎",
+     "time": "1:30.65",
+     "status": "passed"
+    },
+    {
+     "name": "开心",
+     "time": "1:30.69",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:30.75",
+     "status": "over"
+    },
+    {
+     "name": "派大星",
+     "time": "1:30.77",
+     "status": "passed"
+    },
+    {
+     "name": "东仔",
+     "time": "1:30.85",
+     "status": "passed"
+    },
+    {
+     "name": "空空",
+     "time": "1:30.85",
+     "status": "over"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:30.97",
+     "status": "over"
+    },
+    {
+     "name": "梦想",
+     "time": "1:31.13",
+     "status": "over"
+    },
+    {
+     "name": "金牛",
+     "time": "1:31.19",
+     "status": "passed"
+    },
+    {
+     "name": "龙舌兰",
+     "time": "1:31.23",
+     "status": "over"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:31.39",
+     "status": "over"
+    },
+    {
+     "name": "听风",
+     "time": "1:31.49",
+     "status": "over"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:31.77",
+     "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:31.79",
+     "status": "passed"
+    },
+    {
+     "name": "小凡",
+     "time": "1:32.21",
+     "status": "over"
+    },
+    {
+     "name": "爱笑",
+     "time": "1:32.61",
+     "status": "passed"
+    },
+    {
+     "name": "张跃",
+     "time": "1:32.95",
+     "status": "over"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:33.11",
+     "status": "over"
+    },
+    {
+     "name": "小楼",
+     "time": "1:34.01",
+     "status": "over"
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "total": 47,
+   "mapName": "沉睡森林巨人",
+   "dateRange": "2025.12.15 - 12.21",
+   "difficulty": "L3",
+   "image": "assets/maps/沉睡森林巨人.jpg",
+   "joined": 32,
+   "roster": 37,
+   "passed": 22,
+   "absent": 5,
+   "top": [
+    {
+     "name": "小松",
+     "time": "1:25.01",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "雕木",
+     "time": "1:25.09",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:25.87",
+     "line": "主力",
+     "status": "passed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "小松",
+     "time": "1:25.01",
+     "status": "passed"
+    },
+    {
+     "name": "雕木",
+     "time": "1:25.09",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:25.87",
+     "status": "passed"
+    },
+    {
+     "name": "虎",
+     "time": "1:26.05",
+     "status": "passed"
+    },
+    {
+     "name": "弈辰",
+     "time": "1:26.43",
+     "status": "passed"
+    },
+    {
+     "name": "开心",
+     "time": "1:26.49",
+     "status": "passed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:26.55",
+     "status": "passed"
+    },
+    {
+     "name": "金牛",
+     "time": "1:26.57",
+     "status": "passed"
+    },
+    {
+     "name": "东仔",
+     "time": "1:26.89",
+     "status": "passed"
+    },
+    {
+     "name": "橘哥",
+     "time": "1:26.93",
+     "status": "passed"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:27.01",
+     "status": "passed"
+    },
+    {
+     "name": "龙舌兰",
+     "time": "1:27.07",
+     "status": "over"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:27.35",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:27.39",
+     "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:27.41",
+     "status": "over"
+    },
+    {
+     "name": "我不会难过",
+     "time": "1:27.61",
+     "status": "passed"
+    },
+    {
+     "name": "大菠萝",
+     "time": "1:27.71",
+     "status": "passed"
+    },
+    {
+     "name": "听风",
+     "time": "1:27.79",
+     "status": "passed"
+    },
+    {
+     "name": "梦想",
+     "time": "1:28.03",
+     "status": "passed"
+    },
+    {
+     "name": "派大星",
+     "time": "1:28.21",
+     "status": "missed"
+    },
+    {
+     "name": "空空",
+     "time": "1:28.25",
+     "status": "passed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:28.31",
+     "status": "passed"
+    },
+    {
+     "name": "陶喆",
+     "time": "1:28.63",
+     "status": "over"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:28.67",
+     "status": "missed"
+    },
+    {
+     "name": "爱笑",
+     "time": "1:28.81",
+     "status": "passed"
+    },
+    {
+     "name": "张跃",
+     "time": "1:28.99",
+     "status": "over"
+    },
+    {
+     "name": "小凡",
+     "time": "1:29.23",
+     "status": "passed"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:29.87",
+     "status": "over"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:30.53",
+     "status": "missed"
+    },
+    {
+     "name": "小楼",
+     "time": "1:31.03",
+     "status": "passed"
+    },
+    {
+     "name": "曼特宁",
+     "time": "1:32.51",
+     "status": "missed"
+    },
+    {
+     "name": "天哥",
+     "time": "1:32.85",
+     "status": "missed"
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "total": 47,
+   "mapName": "铃鹿赛道",
+   "dateRange": "2025.12.01 - 12.07",
+   "difficulty": "L3",
+   "image": "assets/maps/铃鹿赛道.jpg",
+   "joined": 22,
+   "roster": 31,
+   "passed": 15,
+   "absent": 9,
+   "top": [
+    {
+     "name": "炜",
+     "time": "1:36.77",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:37.23",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:37.23",
+     "line": "主力",
+     "status": "passed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "炜",
+     "time": "1:36.77",
+     "status": "passed"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:37.23",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:37.23",
+     "status": "passed"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:37.61",
+     "status": "passed"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:37.63",
+     "status": "passed"
+    },
+    {
+     "name": "空空",
+     "time": "1:37.91",
+     "status": "over"
+    },
+    {
+     "name": "东仔",
+     "time": "1:37.99",
+     "status": "passed"
+    },
+    {
+     "name": "虎",
+     "time": "1:38.38",
+     "status": "passed"
+    },
+    {
+     "name": "橘哥",
+     "time": "1:38.41",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:38.45",
+     "status": "passed"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:38.53",
+     "status": "over"
+    },
+    {
+     "name": "龙舌兰",
+     "time": "1:38.55",
+     "status": "over"
+    },
+    {
+     "name": "听风",
+     "time": "1:38.73",
+     "status": "over"
+    },
+    {
+     "name": "开心",
+     "time": "1:38.87",
+     "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:39.15",
+     "status": "passed"
+    },
+    {
+     "name": "左撇子",
+     "time": "1:39.25",
+     "status": "over"
+    },
+    {
+     "name": "梦想",
+     "time": "1:39.43",
+     "status": "passed"
+    },
+    {
+     "name": "张跃",
+     "time": "1:39.55",
+     "status": "over"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:39.71",
+     "status": "passed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:39.97",
+     "status": "passed"
+    },
+    {
+     "name": "小楼",
+     "time": "1:39.97",
+     "status": "over"
+    },
+    {
+     "name": "爱笑",
+     "time": "1:40.23",
+     "status": "passed"
+    }
+   ]
+  },
+  {
+   "index": 10,
+   "total": 47,
+   "mapName": "纽约狂飙",
+   "dateRange": "2025.01.11 - 01.17",
+   "difficulty": "L2",
+   "image": "assets/maps/纽约狂飙.jpg",
+   "joined": 30,
+   "roster": 44,
+   "passed": 13,
+   "absent": 14,
+   "top": [
+    {
+     "name": "小松",
+     "time": "1:15.97",
+     "line": "主力",
+     "status": "over"
+    },
+    {
+     "name": "唯一",
+     "time": "1:16.41",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:16.45",
+     "line": "一线",
+     "status": "over"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "小松",
+     "time": "1:15.97",
+     "status": "over"
+    },
+    {
+     "name": "唯一",
+     "time": "1:16.41",
+     "status": "passed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:16.45",
+     "status": "over"
+    },
+    {
+     "name": "虎",
+     "time": "1:16.73",
+     "status": "over"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:16.75",
+     "status": "over"
+    },
+    {
+     "name": "玉米肠",
+     "time": "1:16.85",
+     "status": "passed"
+    },
+    {
+     "name": "东仔",
+     "time": "1:16.85",
+     "status": "over"
+    },
+    {
+     "name": "Rapper",
+     "time": "1:16.89",
+     "status": "passed"
+    },
+    {
+     "name": "朝",
+     "time": "1:16.93",
+     "status": "passed"
+    },
+    {
+     "name": "弈辰",
+     "time": "1:16.93",
+     "status": "over"
+    },
+    {
+     "name": "开心",
+     "time": "1:16.95",
+     "status": "over"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:16.97",
+     "status": "over"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:17.27",
+     "status": "passed"
+    },
+    {
+     "name": "派大星",
+     "time": "1:17.61",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:17.83",
+     "status": "passed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:17.85",
+     "status": "over"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:17.89",
+     "status": "over"
+    },
+    {
+     "name": "天天",
+     "time": "1:17.91",
+     "status": "over"
+    },
+    {
+     "name": "听风",
+     "time": "1:17.93",
+     "status": "over"
+    },
+    {
+     "name": "大笨蛋",
+     "time": "1:17.97",
+     "status": "passed"
+    },
+    {
+     "name": "小凡",
+     "time": "1:18.09",
+     "status": "passed"
+    },
+    {
+     "name": "空空",
+     "time": "1:18.13",
+     "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:18.15",
+     "status": "passed"
+    },
+    {
+     "name": "陶喆",
+     "time": "1:18.51",
+     "status": "over"
+    },
+    {
+     "name": "小楼",
+     "time": "1:18.63",
+     "status": "over"
+    },
+    {
+     "name": "梦想",
+     "time": "1:18.79",
+     "status": "passed"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:18.99",
+     "status": "over"
+    },
+    {
+     "name": "张跃",
+     "time": "1:19.29",
+     "status": "over"
+    },
+    {
+     "name": "晚晚",
+     "time": "1:19.53",
+     "status": "passed"
+    },
+    {
+     "name": "天哥",
+     "time": "1:19.67",
+     "status": "over"
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "total": 47,
+   "mapName": "漩涡",
+   "dateRange": "2025.01.05 - 01.11",
+   "difficulty": "L3",
+   "image": "assets/maps/漩涡.jpg",
+   "joined": 26,
+   "roster": 40,
+   "passed": 19,
+   "absent": 14,
+   "top": [
+    {
+     "name": "小松",
+     "time": "1:28.47",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:28.61",
+     "line": "主力",
+     "status": "missed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:28.71",
+     "line": "一线",
+     "status": "passed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "小松",
+     "time": "1:28.47",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:28.61",
+     "status": "missed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:28.71",
+     "status": "passed"
+    },
+    {
+     "name": "弈辰",
+     "time": "1:29.21",
+     "status": "passed"
+    },
+    {
+     "name": "虎",
+     "time": "1:29.25",
+     "status": "passed"
+    },
+    {
+     "name": "大笨蛋",
+     "time": "1:29.41",
+     "status": "passed"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:29.45",
+     "status": "over"
+    },
+    {
+     "name": "东仔",
+     "time": "1:29.47",
+     "status": "passed"
+    },
+    {
+     "name": "派大星",
+     "time": "1:29.53",
+     "status": "passed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:29.67",
+     "status": "over"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:29.71",
+     "status": "passed"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:29.73",
+     "status": "passed"
+    },
+    {
+     "name": "空空",
+     "time": "1:29.73",
+     "status": "over"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:29.79",
+     "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:29.85",
+     "status": "over"
+    },
+    {
+     "name": "听风",
+     "time": "1:30.47",
+     "status": "passed"
+    },
+    {
+     "name": "天天",
+     "time": "1:30.53",
+     "status": "passed"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:31.09",
+     "status": "passed"
+    },
+    {
+     "name": "梦想",
+     "time": "1:31.33",
+     "status": "passed"
+    },
+    {
+     "name": "大菠萝",
+     "time": "1:31.37",
+     "status": "passed"
+    },
+    {
+     "name": "陶喆",
+     "time": "1:31.67",
+     "status": "passed"
+    },
+    {
+     "name": "张跃",
+     "time": "1:32.07",
+     "status": "passed"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:32.11",
+     "status": "passed"
+    },
+    {
+     "name": "左撇子",
+     "time": "1:32.21",
+     "status": "passed"
+    },
+    {
+     "name": "小楼",
+     "time": "1:33.31",
+     "status": "over"
+    },
+    {
+     "name": "天哥",
+     "time": "1:35.57",
+     "status": "missed"
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "total": 47,
+   "mapName": "宙斯城",
+   "dateRange": "2025.11.10 - 11.16",
+   "difficulty": "L2",
+   "image": "assets/maps/宙斯城.jpg",
+   "joined": 18,
+   "roster": 18,
+   "passed": 8,
+   "absent": 0,
+   "top": [
+    {
+     "name": "雕木",
+     "time": "1:27.21",
+     "line": "主力",
+     "status": "passed"
+    },
+    {
+     "name": "小松",
+     "time": "1:27.63",
+     "line": "主力",
+     "status": "missed"
+    },
+    {
+     "name": "玉米肠",
+     "time": "1:27.97",
+     "line": "主力",
+     "status": "missed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "雕木",
+     "time": "1:27.21",
+     "status": "passed"
+    },
+    {
+     "name": "小松",
+     "time": "1:27.63",
+     "status": "missed"
+    },
+    {
+     "name": "玉米肠",
+     "time": "1:27.97",
+     "status": "missed"
+    },
+    {
+     "name": "金牛",
+     "time": "1:28.53",
+     "status": "passed"
+    },
+    {
+     "name": "派大星",
+     "time": "1:28.81",
+     "status": "passed"
+    },
+    {
+     "name": "东仔",
+     "time": "1:28.89",
+     "status": "passed"
+    },
+    {
+     "name": "虎",
+     "time": "1:29.15",
+     "status": "missed"
+    },
+    {
+     "name": "开心",
+     "time": "1:29.19",
+     "status": "missed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:29.77",
+     "status": "passed"
+    },
+    {
+     "name": "橘哥",
+     "time": "1:29.99",
+     "status": "missed"
+    },
+    {
+     "name": "听风",
+     "time": "1:30.49",
+     "status": "over"
+    },
+    {
+     "name": "柚子",
+     "time": "1:30.53",
+     "status": "missed"
+    },
+    {
+     "name": "爱笑",
+     "time": "1:30.57",
+     "status": "missed"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:30.85",
+     "status": "missed"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:31.39",
+     "status": "passed"
+    },
+    {
+     "name": "小凡",
+     "time": "1:31.73",
+     "status": "passed"
+    },
+    {
+     "name": "张跃",
+     "time": "1:32.15",
+     "status": "passed"
+    },
+    {
+     "name": "小楼",
+     "time": "1:34.69",
+     "status": "missed"
+    }
+   ]
+  }
+ ],
+ "promotions": [
+  {
+   "name": "听风",
+   "from": "三线",
+   "to": "一线",
+   "steps": 2,
+   "path": [
+    "三线",
+    "二线",
+    "一线"
+   ]
+  },
+  {
+   "name": "林自翱",
+   "from": "二线",
+   "to": "主力",
+   "steps": 2,
+   "path": [
+    "二线",
+    "一线",
+    "主力"
+   ]
+  },
+  {
+   "name": "超级瑞",
+   "from": "二线",
+   "to": "一线",
+   "steps": 1,
+   "path": [
+    "二线",
+    "一线"
+   ]
+  },
+  {
+   "name": "整景儿",
+   "from": "三线",
+   "to": "二线",
+   "steps": 1,
+   "path": [
+    "三线",
+    "二线"
+   ]
+  },
+  {
+   "name": "小凡",
+   "from": "三线",
+   "to": "二线",
+   "steps": 1,
+   "path": [
+    "三线",
+    "二线"
+   ]
+  },
+  {
+   "name": "空空",
+   "from": "二线",
+   "to": "一线",
+   "steps": 1,
+   "path": [
+    "二线",
+    "一线"
+   ]
+  },
+  {
+   "name": "仓仓",
+   "from": "二线",
+   "to": "一线",
+   "steps": 1,
+   "path": [
+    "二线",
+    "一线"
+   ]
+  },
+  {
+   "name": "樱桃",
+   "from": "娱乐",
+   "to": "三线",
+   "steps": 1,
+   "path": [
+    "娱乐",
+    "三线"
+   ]
+  }
+ ],
+ "promotionCount": 19,
+ "awards": [
+  {
+   "icon": "⚡",
+   "label": "超线之王",
+   "name": "小楼",
+   "value": "13 次超线",
+   "desc": "全年最多次突破自身定线"
+  },
+  {
+   "icon": "🏁",
+   "label": "出勤之王",
+   "name": "东仔",
+   "value": "42 期参与",
+   "desc": "几乎每期都在榜单上"
+  },
+  {
+   "icon": "🎯",
+   "label": "稳定之王",
+   "name": "空空",
+   "value": "23 期 100% 达标",
+   "desc": "参加的每一期都达标"
+  }
+ ]
+}
