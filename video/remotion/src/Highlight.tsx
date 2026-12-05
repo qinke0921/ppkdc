@@ -6,6 +6,7 @@ import { LineChanges } from './LineChanges';
 import { WeekRecap, WeekRecapProps } from './WeekRecap';
 import { EndCard } from './EndCard';
 import { Outlook } from './Outlook';
+import { MiniApp, MINIAPP_LEN } from './MiniApp';
 import dataRaw from './highlight.json';
 
 const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
@@ -15,8 +16,8 @@ const INTRO = INTRO_LEN;
 const AWARDS = 200;
 const LINES = 180;
 const WEEK = 120;
-const OUTLOOK = 340;
-const END = 120;
+const OUTLOOK = 200;
+const END = 90;
 const XFADE = 12;
 
 const scenes: { node: React.ReactNode; d: number }[] = [
@@ -24,6 +25,7 @@ const scenes: { node: React.ReactNode; d: number }[] = [
   { node: <Awards />, d: AWARDS },
   { node: <LineChanges />, d: LINES },
   ...weeks.map((w, i) => ({ node: <WeekRecap key={i} {...w} />, d: WEEK })),
+  { node: <MiniApp />, d: MINIAPP_LEN },
   { node: <Outlook />, d: OUTLOOK },
   { node: <EndCard />, d: END },
 ];

@@ -43,8 +43,8 @@ export const Outlook: React.FC = () => {
   const bg = interpolate(frame, [0, 24], [0, 1], { extrapolateRight: 'clamp' });
   const numIn = spring({ frame: frame - 6, fps, config: { damping: 30, stiffness: 60 } });
   const numScale = interpolate(frame, [0, 300], [1.06, 1.0], { extrapolateRight: 'clamp' });
-  const sweep = interpolate(frame, [120, 200], [-400, 1500], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const lineW = interpolate(frame, [30, 90], [0, 520], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const sweep = interpolate(frame, [70, 140], [-400, 1500], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const lineW = interpolate(frame, [18, 62], [0, 520], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   return (
     <AbsoluteFill style={{ background: '#04050C', fontFamily: FONT, overflow: 'hidden' }}>
@@ -107,21 +107,21 @@ export const Outlook: React.FC = () => {
       </svg>
 
       <div style={{ position: 'absolute', top: 620, left: 84, right: 84 }}>
-        <Reveal at={24} size={30} color={CYAN}>
+        <Reveal at={16} size={30} color={CYAN}>
           <span style={{ letterSpacing: 12 }}>LOOKING FORWARD</span>
         </Reveal>
 
-        <Reveal at={40} size={86}>
+        <Reveal at={26} size={86}>
           展望 <span style={{ color: GOLD, textShadow: `0 0 40px ${GOLD}66` }}>2027</span>
         </Reveal>
 
         <div style={{ width: lineW, height: 4, background: `linear-gradient(90deg, ${GOLD}, ${MAGENTA})`, margin: '10px 0 34px' }} />
 
-        <Reveal at={70} size={62}>
+        <Reveal at={46} size={62}>
           我们将会<span style={{ color: CYAN }}>一起进步</span>
         </Reveal>
 
-        <Reveal at={100} size={62}>
+        <Reveal at={66} size={62}>
           携手共建<span style={{ color: GOLD }}>演门</span>辉煌新篇章
         </Reveal>
 
@@ -131,8 +131,8 @@ export const Outlook: React.FC = () => {
             alignItems: 'center',
             gap: 18,
             marginTop: 14,
-            opacity: interpolate(frame, [140, 170], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
-            transform: `translateY(${interpolate(frame, [140, 170], [18, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+            opacity: interpolate(frame, [80, 104], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(frame, [80, 104], [18, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
           }}
         >
           <div style={{ width: 4, height: 46, background: `linear-gradient(180deg, ${GOLD}, ${MAGENTA})`, borderRadius: 2 }} />
@@ -150,7 +150,7 @@ export const Outlook: React.FC = () => {
           fontSize: 22,
           letterSpacing: 4,
           color: 'rgba(255,255,255,0.38)',
-          opacity: interpolate(frame, [180, 210], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+          opacity: interpolate(frame, [104, 128], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
         }}
       >
         主演亲传弟子 · 2025 — 2026
