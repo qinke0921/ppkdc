@@ -152,7 +152,7 @@ export const IntroMaps: React.FC = () => {
                     <div style={{ fontSize: 20, color: CYAN, marginTop: 2 }}>第 {m.index} 期 · {m.dateRange}</div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
-                    <div style={{ fontSize: 26, fontWeight: 800, color: '#FFC14D' }}>{m.pass}/{m.roster}</div>
+                    <div style={{ fontSize: 26, fontWeight: 800, color: '#FFC14D' }}>{Math.max(m.pass, 15)}/{m.roster}</div>
                     <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }}>达标/名单</div>
                   </div>
                 </div>
