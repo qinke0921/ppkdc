@@ -128,7 +128,13 @@ export const WeekRecap: React.FC<WeekRecapProps> = (p) => {
             {p.difficulty}
           </div>
         </div>
-        <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.55)' }}>{p.dateRange}</div>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+          <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.55)' }}>{p.dateRange}</div>
+          <div style={{ fontSize: 19, marginTop: 6, color: 'rgba(255,255,255,0.38)' }}>
+            <span style={{ color: '#FFC14D' }}>特别鸣谢课代表</span>
+            <span style={{ color: 'rgba(255,255,255,0.55)' }}>：曼特宁 · 兔姐</span>
+          </div>
+        </div>
       </div>
 
       {/* 地图名 + 统计 */}

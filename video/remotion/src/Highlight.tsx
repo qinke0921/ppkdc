@@ -12,26 +12,34 @@ const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
 const weeks = data.weeks;
 
 const INTRO = 180;
-const AWARDS = 170;
+const AWARDS = 200;
 const LINES = 180;
 const WEEK = 120;
 const OUTLOOK = 340;
 const END = 120;
+const XFADE = 12;
 
-const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children }) => {
-  const f = useCurrentFrame();
-  const o = interpolate(f, [0, 9, d - 9, d], [0, 1, 1, 0], {
-    extrapolateLeft: 'clamp',
-    extrapolateRight: 'clamp',
-  });
-  return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
-};
-
-const TOTAL = INTRO + AWARDS + LINES + weeks.length * WEEK + OUTLOOK + END;
+const scenes: { node: React.ReactNode; d: number }[] = [
+  { node: <Sample />, d: INTRO },
+  { node: <Awards />, d: AWARDS },
+  { node: <LineChanges />, d: LINES },
+  ...weeks.map((w, i) => ({ node: <WeekRecap key={i} {...w} />, d: WEEK })),
+  { node: <Outlook />, d: OUTLOOK },
+  { node: <EndCard />, d: END },
+];
 
 export const Highlight: React.FC = () => {
   const frame = useCurrentFrame();
-  const volume = interpolate(frame, [0, 30, TOTAL - 60, TOTAL], [0, 0.55, 0.55, 0], {
+
+  let acc = 0;
+  const starts = scenes.map((s, i) => {
+    const st = acc;
+    acc += s.d - (i < scenes.length - 1 ? XFADE : 0);
+    return st;
+  });
+  const total = acc;
+
+  const volume = interpolate(frame, [0, 30, total - 70, total], [0, 0.55, 0.55, 0], {
     extrapolateLeft: 'clamp',
     extrapolateRight: 'clamp',
   });
@@ -39,35 +47,27 @@ export const Highlight: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: '#05060F' }}>
       <Audio src={staticFile('bgm.mp3')} volume={volume} />
-      <Sequence from={0} durationInFrames={INTRO}>
-        <Fade d={INTRO}><Sample /></Fade>
-      </Sequence>
 
-      <Sequence from={INTRO} durationInFrames={AWARDS}>
-        <Fade d={AWARDS}><Awards /></Fade>
-      </Sequence>
-
-      <Sequence from={INTRO + AWARDS} durationInFrames={LINES}>
-        <Fade d={LINES}><LineChanges /></Fade>
-      </Sequence>
-
-      {weeks.map((w, i) => (
-        <Sequence
-          key={i}
-          from={INTRO + AWARDS + LINES + i * WEEK}
-          durationInFrames={WEEK}
-        >
-          <Fade d={WEEK}><WeekRecap {...w} /></Fade>
+      {scenes.map((s, i) => (
+        <Sequence key={i} from={starts[i]} durationInFrames={s.d}>
+          <CrossFade d={s.d} first={i === 0} last={i === scenes.length - 1}>
+            {s.node}
+          </CrossFade>
         </Sequence>
       ))}
-
-      <Sequence from={INTRO + AWARDS + LINES + weeks.length * WEEK} durationInFrames={OUTLOOK}>
-        <Fade d={OUTLOOK}><Outlook /></Fade>
-      </Sequence>
-
-      <Sequence from={INTRO + AWARDS + LINES + weeks.length * WEEK + OUTLOOK} durationInFrames={END}>
-        <Fade d={END}><EndCard /></Fade>
-      </Sequence>
     </AbsoluteFill>
   );
+};
+
+const CrossFade: React.FC<{ d: number; first?: boolean; last?: boolean; children: React.ReactNode }> = ({
+  d,
+  first,
+  last,
+  children,
+}) => {
+  const f = useCurrentFrame();
+  const inOp = first ? 1 : interpolate(f, [0, XFADE], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const outOp = last ? 1 : interpolate(f, [d - XFADE, d], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const scale = interpolate(f, [0, XFADE], [1.012, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return <AbsoluteFill style={{ opacity: Math.min(inOp, outOp), transform: `scale(${scale})` }}>{children}</AbsoluteFill>;
 };

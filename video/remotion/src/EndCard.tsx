@@ -89,9 +89,9 @@ export const EndCard: React.FC = () => {
         src={staticFile('assets/char-neon.png')}
         style={{
           position: 'absolute',
-          bottom: -70,
-          right: -50,
-          width: 840,
+          bottom: 12,
+          right: -40,
+          width: 760,
           opacity: interpolate(ch, [0, 1], [0, 1]),
           transform: `translateY(${(1 - ch) * 120}px)`,
         }}
