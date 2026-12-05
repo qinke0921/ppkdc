@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Sequence, interpolate, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame } from 'remotion';
 import { Sample } from './Sample';
 import { Awards } from './Awards';
 import { LineChanges } from './LineChanges';
@@ -11,7 +11,7 @@ const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
 const weeks = data.weeks;
 
 const INTRO = 180;
-const AWARDS = 300;
+const AWARDS = 330;
 const LINES = 360;
 const WEEK = 120;
 const END = 120;
@@ -25,9 +25,18 @@ const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children 
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 };
 
+const TOTAL = INTRO + AWARDS + LINES + weeks.length * WEEK + END;
+
 export const Highlight: React.FC = () => {
+  const frame = useCurrentFrame();
+  const volume = interpolate(frame, [0, 30, TOTAL - 60, TOTAL], [0, 0.55, 0.55, 0], {
+    extrapolateLeft: 'clamp',
+    extrapolateRight: 'clamp',
+  });
+
   return (
     <AbsoluteFill style={{ background: '#05060F' }}>
+      <Audio src={staticFile('bgm.mp3')} volume={volume} />
       <Sequence from={0} durationInFrames={INTRO}>
         <Fade d={INTRO}><Sample /></Fade>
       </Sequence>

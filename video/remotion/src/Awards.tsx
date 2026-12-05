@@ -32,7 +32,7 @@ export const Awards: React.FC = () => {
         <div style={{ width: 360, height: 5, background: GOLD, marginTop: 16, boxShadow: `0 0 20px ${GOLD}` }} />
       </div>
 
-      <div style={{ position: 'absolute', top: 560, left: 60, right: 60 }}>
+      <div style={{ position: 'absolute', top: 470, left: 60, right: 60 }}>
         {data.awards.map((a, i) => {
           const s = spring({ frame: frame - 30 - i * 18, fps, config: { damping: 18, stiffness: 100 } });
           const color = COLORS[i % COLORS.length];
@@ -42,9 +42,9 @@ export const Awards: React.FC = () => {
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 26,
-                padding: '30px 34px',
-                marginBottom: 22,
+                gap: 20,
+                padding: '20px 28px',
+                marginBottom: 14,
                 borderRadius: 24,
                 background: 'rgba(255,255,255,0.05)',
                 border: `1px solid ${color}55`,
@@ -53,13 +53,13 @@ export const Awards: React.FC = () => {
                 transform: `translateX(${(1 - s) * 90}px)`,
               }}
             >
-              <div style={{ fontSize: 64 }}>{a.icon}</div>
+              <div style={{ fontSize: 52 }}>{a.icon}</div>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: 24, color: color, letterSpacing: 3 }}>{a.label}</div>
-                <div style={{ fontSize: 58, fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>{a.name}</div>
-                <div style={{ fontSize: 24, color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>{a.desc}</div>
+                <div style={{ fontSize: 48, fontWeight: 900, color: '#fff', lineHeight: 1.2 }}>{a.name}</div>
+                <div style={{ fontSize: 21, color: 'rgba(255,255,255,0.55)', marginTop: 2 }}>{a.desc}</div>
               </div>
-              <div style={{ fontSize: 40, fontWeight: 800, color, textAlign: 'right' }}>{a.value}</div>
+              <div style={{ fontSize: 32, fontWeight: 800, color, textAlign: 'right' }}>{a.value}</div>
             </div>
           );
         })}

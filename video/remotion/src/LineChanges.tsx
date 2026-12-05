@@ -29,53 +29,31 @@ export const LineChanges: React.FC = () => {
         <div style={{ marginTop: 18, fontSize: 34, fontWeight: 800, color: GOLD }}>{data.promotionCount} 人升线</div>
       </div>
 
-      <div style={{ position: 'absolute', top: 470, left: 60, right: 60 }}>
+      <div style={{ position: 'absolute', top: 500, left: 54, right: 54, display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', columnGap: 20, rowGap: 10 }}>
         {data.promotions.map((p, i) => {
-          const s = spring({ frame: frame - 30 - i * 10, fps, config: { damping: 20, stiffness: 120 } });
+          const s = spring({ frame: frame - 26 - i * 5, fps, config: { damping: 22, stiffness: 130 } });
           return (
             <div
               key={p.name}
               style={{
                 display: 'flex',
                 alignItems: 'center',
-                gap: 16,
-                padding: '16px 20px',
-                marginBottom: 12,
-                borderRadius: 16,
+                gap: 8,
+                padding: '10px 14px',
+                borderRadius: 12,
                 background: 'rgba(255,255,255,0.045)',
-                borderLeft: `4px solid ${GOLD}`,
+                borderLeft: `3px solid ${GOLD}`,
                 opacity: s,
-                transform: `translateX(${(1 - s) * 70}px)`,
+                transform: `translateY(${(1 - s) * 16}px)`,
               }}
             >
-              <div style={{ width: 190, fontSize: 34, fontWeight: 800, color: '#fff' }}>{p.name}</div>
-              <div
-                style={{
-                  padding: '6px 16px',
-                  borderRadius: 8,
-                  fontSize: 24,
-                  color: 'rgba(255,255,255,0.6)',
-                  background: 'rgba(255,255,255,0.06)',
-                }}
-              >
-                {p.from}
-              </div>
-              <div style={{ color: CYAN, fontSize: 30 }}>→</div>
-              <div
-                style={{
-                  padding: '6px 16px',
-                  borderRadius: 8,
-                  fontSize: 24,
-                  fontWeight: 800,
-                  color: '#05060F',
-                  background: GOLD,
-                }}
-              >
-                {p.to}
-              </div>
-              <div style={{ flex: 1, textAlign: 'right', fontSize: 22, color: 'rgba(255,255,255,0.4)' }}>
-                {p.steps > 1 ? `连升 ${p.steps} 档` : '升 1 档'}
-              </div>
+              <div style={{ width: 96, fontSize: 24, fontWeight: 800, color: '#fff', whiteSpace: 'nowrap', overflow: 'hidden' }}>{p.name}</div>
+              <div style={{ padding: '3px 9px', borderRadius: 6, fontSize: 18, color: 'rgba(255,255,255,0.6)', background: 'rgba(255,255,255,0.07)' }}>{p.from}</div>
+              <div style={{ color: CYAN, fontSize: 18 }}>→</div>
+              <div style={{ padding: '3px 9px', borderRadius: 6, fontSize: 18, fontWeight: 800, color: '#05060F', background: GOLD }}>{p.to}</div>
+              {p.gain > 1 ? (
+                <div style={{ marginLeft: 'auto', fontSize: 16, color: GOLD }}>+{p.gain}</div>
+              ) : null}
             </div>
           );
         })}
