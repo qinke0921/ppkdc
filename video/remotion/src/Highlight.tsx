@@ -12,7 +12,7 @@ const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
 const weeks = data.weeks;
 
 const INTRO = 180;
-const AWARDS = 330;
+const AWARDS = 170;
 const LINES = 180;
 const WEEK = 120;
 const OUTLOOK = 340;

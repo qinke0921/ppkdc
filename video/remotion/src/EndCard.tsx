@@ -55,7 +55,7 @@ export const EndCard: React.FC = () => {
         <div style={{ fontSize: 40, letterSpacing: 10, color: CYAN, marginBottom: 26 }}>YANMEN FAMILY</div>
         <div
           style={{
-            fontSize: 128,
+            fontSize: 110,
             fontWeight: 900,
             color: '#fff',
             lineHeight: 1.08,
@@ -89,9 +89,9 @@ export const EndCard: React.FC = () => {
         src={staticFile('assets/char-neon.png')}
         style={{
           position: 'absolute',
-          bottom: -120,
-          right: -140,
-          width: 900,
+          bottom: -70,
+          right: -50,
+          width: 840,
           opacity: interpolate(ch, [0, 1], [0, 1]),
           transform: `translateY(${(1 - ch) * 120}px)`,
         }}
