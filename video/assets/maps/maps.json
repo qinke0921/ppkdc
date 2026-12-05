@@ -1,5 +1,5 @@
 {
- "real": 35,
+ "real": 44,
  "total": 45,
  "maps": [
   {
@@ -15,7 +15,7 @@
   {
    "name": "被遗忘的记忆",
    "file": "被遗忘的记忆.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "铃鹿赛道",
@@ -70,7 +70,7 @@
   {
    "name": "动感首尔",
    "file": "动感首尔.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "矿山盘旋电车轨道",
@@ -90,7 +90,7 @@
   {
    "name": "地平线",
    "file": "地平线.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "秘密通道",
@@ -105,7 +105,7 @@
   {
    "name": "釜山之夜",
    "file": "釜山之夜.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "大海盗船长",
@@ -130,7 +130,7 @@
   {
    "name": "繁荣都市",
    "file": "繁荣都市.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "恐龙决斗场",
@@ -145,12 +145,12 @@
   {
    "name": "景德大道",
    "file": "景德大道.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "巡逻路逆行",
    "file": "巡逻路逆行.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "太空蜿蜒跑道",
@@ -170,7 +170,7 @@
   {
    "name": "巨大炼油厂",
    "file": "巨大炼油厂.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "海底神殿",
@@ -210,7 +210,7 @@
   {
    "name": "绝望之地下墓穴",
    "file": "绝望之地下墓穴.jpg",
-   "placeholder": true
+   "placeholder": false
   },
   {
    "name": "黄山赛道",
