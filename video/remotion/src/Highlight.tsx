@@ -5,6 +5,7 @@ import { Awards } from './Awards';
 import { LineChanges } from './LineChanges';
 import { WeekRecap, WeekRecapProps } from './WeekRecap';
 import { EndCard } from './EndCard';
+import { Outlook } from './Outlook';
 import dataRaw from './highlight.json';
 
 const data = dataRaw as unknown as { weeks: WeekRecapProps[] };
@@ -12,8 +13,9 @@ const weeks = data.weeks;
 
 const INTRO = 180;
 const AWARDS = 330;
-const LINES = 360;
+const LINES = 180;
 const WEEK = 120;
+const OUTLOOK = 300;
 const END = 120;
 
 const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children }) => {
@@ -25,7 +27,7 @@ const Fade: React.FC<{ d: number; children: React.ReactNode }> = ({ d, children 
   return <AbsoluteFill style={{ opacity: o }}>{children}</AbsoluteFill>;
 };
 
-const TOTAL = INTRO + AWARDS + LINES + weeks.length * WEEK + END;
+const TOTAL = INTRO + AWARDS + LINES + weeks.length * WEEK + OUTLOOK + END;
 
 export const Highlight: React.FC = () => {
   const frame = useCurrentFrame();
@@ -59,7 +61,11 @@ export const Highlight: React.FC = () => {
         </Sequence>
       ))}
 
-      <Sequence from={INTRO + AWARDS + LINES + weeks.length * WEEK} durationInFrames={END}>
+      <Sequence from={INTRO + AWARDS + LINES + weeks.length * WEEK} durationInFrames={OUTLOOK}>
+        <Fade d={OUTLOOK}><Outlook /></Fade>
+      </Sequence>
+
+      <Sequence from={INTRO + AWARDS + LINES + weeks.length * WEEK + OUTLOOK} durationInFrames={END}>
         <Fade d={END}><EndCard /></Fade>
       </Sequence>
     </AbsoluteFill>

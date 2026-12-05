@@ -359,125 +359,339 @@
    ]
   },
   {
-   "index": 1,
+   "index": 10,
    "total": 47,
-   "mapName": "宙斯城",
-   "dateRange": "2025.11.10 - 11.16",
+   "mapName": "纽约狂飙",
+   "dateRange": "2025.01.11 - 01.17",
    "difficulty": "L2",
-   "image": "assets/maps/宙斯城.jpg",
-   "joined": 18,
-   "roster": 18,
-   "passed": 8,
-   "absent": 0,
+   "image": "assets/maps/纽约狂飙.jpg",
+   "joined": 30,
+   "roster": 44,
+   "passed": 13,
+   "absent": 14,
    "top": [
     {
-     "name": "雕木",
-     "time": "1:27.21",
+     "name": "小松",
+     "time": "1:15.97",
+     "line": "主力",
+     "status": "over"
+    },
+    {
+     "name": "唯一",
+     "time": "1:16.41",
      "line": "主力",
      "status": "passed"
     },
     {
-     "name": "小松",
-     "time": "1:27.63",
-     "line": "主力",
-     "status": "missed"
-    },
-    {
-     "name": "玉米肠",
-     "time": "1:27.97",
-     "line": "主力",
-     "status": "missed"
+     "name": "林自翱",
+     "time": "1:16.45",
+     "line": "一线",
+     "status": "over"
     }
    ],
    "submitted": [
     {
-     "name": "雕木",
-     "time": "1:27.21",
+     "name": "小松",
+     "time": "1:15.97",
+     "status": "over"
+    },
+    {
+     "name": "唯一",
+     "time": "1:16.41",
      "status": "passed"
     },
     {
-     "name": "小松",
-     "time": "1:27.63",
-     "status": "missed"
+     "name": "林自翱",
+     "time": "1:16.45",
+     "status": "over"
+    },
+    {
+     "name": "虎",
+     "time": "1:16.73",
+     "status": "over"
+    },
+    {
+     "name": "崽崽",
+     "time": "1:16.75",
+     "status": "over"
     },
     {
      "name": "玉米肠",
-     "time": "1:27.97",
-     "status": "missed"
-    },
-    {
-     "name": "金牛",
-     "time": "1:28.53",
-     "status": "passed"
-    },
-    {
-     "name": "派大星",
-     "time": "1:28.81",
+     "time": "1:16.85",
      "status": "passed"
     },
     {
      "name": "东仔",
-     "time": "1:28.89",
-     "status": "passed"
-    },
-    {
-     "name": "虎",
-     "time": "1:29.15",
-     "status": "missed"
-    },
-    {
-     "name": "开心",
-     "time": "1:29.19",
-     "status": "missed"
-    },
-    {
-     "name": "超级瑞",
-     "time": "1:29.77",
-     "status": "passed"
-    },
-    {
-     "name": "橘哥",
-     "time": "1:29.99",
-     "status": "missed"
-    },
-    {
-     "name": "听风",
-     "time": "1:30.49",
+     "time": "1:16.85",
      "status": "over"
     },
     {
-     "name": "柚子",
-     "time": "1:30.53",
-     "status": "missed"
+     "name": "Rapper",
+     "time": "1:16.89",
+     "status": "passed"
     },
     {
-     "name": "爱笑",
-     "time": "1:30.57",
-     "status": "missed"
+     "name": "朝",
+     "time": "1:16.93",
+     "status": "passed"
     },
     {
-     "name": "崽崽",
-     "time": "1:30.85",
-     "status": "missed"
+     "name": "弈辰",
+     "time": "1:16.93",
+     "status": "over"
+    },
+    {
+     "name": "开心",
+     "time": "1:16.95",
+     "status": "over"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:16.97",
+     "status": "over"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:17.27",
+     "status": "passed"
+    },
+    {
+     "name": "派大星",
+     "time": "1:17.61",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:17.83",
+     "status": "passed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:17.85",
+     "status": "over"
     },
     {
      "name": "整景儿",
-     "time": "1:31.39",
+     "time": "1:17.89",
+     "status": "over"
+    },
+    {
+     "name": "天天",
+     "time": "1:17.91",
+     "status": "over"
+    },
+    {
+     "name": "听风",
+     "time": "1:17.93",
+     "status": "over"
+    },
+    {
+     "name": "大笨蛋",
+     "time": "1:17.97",
      "status": "passed"
     },
     {
      "name": "小凡",
-     "time": "1:31.73",
+     "time": "1:18.09",
      "status": "passed"
     },
     {
-     "name": "张跃",
-     "time": "1:32.15",
+     "name": "空空",
+     "time": "1:18.13",
      "status": "passed"
+    },
+    {
+     "name": "柚子",
+     "time": "1:18.15",
+     "status": "passed"
+    },
+    {
+     "name": "陶喆",
+     "time": "1:18.51",
+     "status": "over"
     },
     {
      "name": "小楼",
-     "time": "1:34.69",
+     "time": "1:18.63",
+     "status": "over"
+    },
+    {
+     "name": "梦想",
+     "time": "1:18.79",
+     "status": "passed"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:18.99",
+     "status": "over"
+    },
+    {
+     "name": "张跃",
+     "time": "1:19.29",
+     "status": "over"
+    },
+    {
+     "name": "晚晚",
+     "time": "1:19.53",
+     "status": "passed"
+    },
+    {
+     "name": "天哥",
+     "time": "1:19.67",
+     "status": "over"
+    }
+   ]
+  },
+  {
+   "index": 16,
+   "total": 47,
+   "mapName": "矿山盘旋电车轨道",
+   "dateRange": "2026.03.31 - 04.06",
+   "difficulty": "L3",
+   "image": "assets/maps/矿山盘旋电车轨道.jpg",
+   "joined": 24,
+   "roster": 49,
+   "passed": 14,
+   "absent": 25,
+   "top": [
+    {
+     "name": "初夏",
+     "time": "1:19.87",
+     "line": "主力",
+     "status": "over"
+    },
+    {
+     "name": "赴约",
+     "time": "1:19.97",
+     "line": "强主",
+     "status": "passed"
+    },
+    {
+     "name": "sai",
+     "time": "1:20.45",
+     "line": "主力",
+     "status": "passed"
+    }
+   ],
+   "submitted": [
+    {
+     "name": "初夏",
+     "time": "1:19.87",
+     "status": "over"
+    },
+    {
+     "name": "赴约",
+     "time": "1:19.97",
+     "status": "passed"
+    },
+    {
+     "name": "sai",
+     "time": "1:20.45",
+     "status": "passed"
+    },
+    {
+     "name": "小松",
+     "time": "1:20.69",
+     "status": "passed"
+    },
+    {
+     "name": "唯一",
+     "time": "1:20.95",
+     "status": "passed"
+    },
+    {
+     "name": "林自翱",
+     "time": "1:21.11",
+     "status": "passed"
+    },
+    {
+     "name": "东仔",
+     "time": "1:21.29",
+     "status": "passed"
+    },
+    {
+     "name": "贺岁",
+     "time": "1:21.81",
+     "status": "passed"
+    },
+    {
+     "name": "老咪",
+     "time": "1:22.43",
+     "status": "passed"
+    },
+    {
+     "name": "听风",
+     "time": "1:22.43",
+     "status": "over"
+    },
+    {
+     "name": "凌乱",
+     "time": "1:22.45",
+     "status": "over"
+    },
+    {
+     "name": "朝",
+     "time": "1:22.53",
+     "status": "missed"
+    },
+    {
+     "name": "仓仓",
+     "time": "1:22.69",
+     "status": "passed"
+    },
+    {
+     "name": "空空",
+     "time": "1:22.73",
+     "status": "passed"
+    },
+    {
+     "name": "超级瑞",
+     "time": "1:23.29",
+     "status": "missed"
+    },
+    {
+     "name": "梦想",
+     "time": "1:23.57",
+     "status": "passed"
+    },
+    {
+     "name": "灵渊",
+     "time": "1:23.57",
+     "status": "over"
+    },
+    {
+     "name": "派大星",
+     "time": "1:23.59",
+     "status": "missed"
+    },
+    {
+     "name": "菜菜",
+     "time": "1:23.63",
+     "status": "over"
+    },
+    {
+     "name": "整景儿",
+     "time": "1:23.81",
+     "status": "passed"
+    },
+    {
+     "name": "陶喆",
+     "time": "1:23.99",
+     "status": "over"
+    },
+    {
+     "name": "晚晚",
+     "time": "1:24.09",
+     "status": "passed"
+    },
+    {
+     "name": "告白",
+     "time": "1:25.79",
+     "status": "passed"
+    },
+    {
+     "name": "樱桃",
+     "time": "1:26.99",
      "status": "missed"
     }
    ]
@@ -797,160 +1011,6 @@
      "name": "小楼",
      "time": "1:50.79",
      "status": "over"
-    }
-   ]
-  },
-  {
-   "index": 16,
-   "total": 47,
-   "mapName": "矿山盘旋电车轨道",
-   "dateRange": "2026.03.31 - 04.06",
-   "difficulty": "L3",
-   "image": "assets/maps/矿山盘旋电车轨道.jpg",
-   "joined": 24,
-   "roster": 49,
-   "passed": 14,
-   "absent": 25,
-   "top": [
-    {
-     "name": "初夏",
-     "time": "1:19.87",
-     "line": "主力",
-     "status": "over"
-    },
-    {
-     "name": "赴约",
-     "time": "1:19.97",
-     "line": "强主",
-     "status": "passed"
-    },
-    {
-     "name": "sai",
-     "time": "1:20.45",
-     "line": "主力",
-     "status": "passed"
-    }
-   ],
-   "submitted": [
-    {
-     "name": "初夏",
-     "time": "1:19.87",
-     "status": "over"
-    },
-    {
-     "name": "赴约",
-     "time": "1:19.97",
-     "status": "passed"
-    },
-    {
-     "name": "sai",
-     "time": "1:20.45",
-     "status": "passed"
-    },
-    {
-     "name": "小松",
-     "time": "1:20.69",
-     "status": "passed"
-    },
-    {
-     "name": "唯一",
-     "time": "1:20.95",
-     "status": "passed"
-    },
-    {
-     "name": "林自翱",
-     "time": "1:21.11",
-     "status": "passed"
-    },
-    {
-     "name": "东仔",
-     "time": "1:21.29",
-     "status": "passed"
-    },
-    {
-     "name": "贺岁",
-     "time": "1:21.81",
-     "status": "passed"
-    },
-    {
-     "name": "老咪",
-     "time": "1:22.43",
-     "status": "passed"
-    },
-    {
-     "name": "听风",
-     "time": "1:22.43",
-     "status": "over"
-    },
-    {
-     "name": "凌乱",
-     "time": "1:22.45",
-     "status": "over"
-    },
-    {
-     "name": "朝",
-     "time": "1:22.53",
-     "status": "missed"
-    },
-    {
-     "name": "仓仓",
-     "time": "1:22.69",
-     "status": "passed"
-    },
-    {
-     "name": "空空",
-     "time": "1:22.73",
-     "status": "passed"
-    },
-    {
-     "name": "超级瑞",
-     "time": "1:23.29",
-     "status": "missed"
-    },
-    {
-     "name": "梦想",
-     "time": "1:23.57",
-     "status": "passed"
-    },
-    {
-     "name": "灵渊",
-     "time": "1:23.57",
-     "status": "over"
-    },
-    {
-     "name": "派大星",
-     "time": "1:23.59",
-     "status": "missed"
-    },
-    {
-     "name": "菜菜",
-     "time": "1:23.63",
-     "status": "over"
-    },
-    {
-     "name": "整景儿",
-     "time": "1:23.81",
-     "status": "passed"
-    },
-    {
-     "name": "陶喆",
-     "time": "1:23.99",
-     "status": "over"
-    },
-    {
-     "name": "晚晚",
-     "time": "1:24.09",
-     "status": "passed"
-    },
-    {
-     "name": "告白",
-     "time": "1:25.79",
-     "status": "passed"
-    },
-    {
-     "name": "樱桃",
-     "time": "1:26.99",
-     "status": "missed"
     }
    ]
   },
@@ -1931,16 +1991,16 @@
   {
    "icon": "📈",
    "label": "进步之王",
-   "name": "听风",
+   "name": "林自翱",
    "value": "连升 2 档",
-   "desc": "三线 → 二线 → 一线"
+   "desc": "二线 → 一线 → 主力"
   },
   {
    "icon": "⏱",
-   "label": "最快单圈",
+   "label": "当周最快",
    "name": "赴约",
-   "value": "0:55.64",
-   "desc": "意大利比萨斜塔，全年最快"
+   "value": "20 次",
+   "desc": "全年最多次拿下单期第一"
   }
  ]
 }
