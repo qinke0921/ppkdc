@@ -29,6 +29,7 @@ export const IntroMaps: React.FC = () => {
   const fan = spring({ frame: frame - FAN_AT, fps, config: { damping: 26, stiffness: 70 } });
   const titleIn = spring({ frame: frame - TITLE_AT, fps, config: { damping: 12, stiffness: 200 } });
   const titleScale = interpolate(titleIn, [0, 1], [1.5, 1]);
+  const gridPhase = interpolate(frame, [FAN_AT + 4, FAN_AT + 26], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   const shown = Math.min(ALL.length, Math.max(0, Math.floor((frame - START) / STEP) + 1));
   const current = ALL[Math.max(0, shown - 1)];
@@ -142,7 +143,7 @@ export const IntroMaps: React.FC = () => {
       {/* 标题：叠完之后压上 */}
       <div style={{
         position: 'absolute', top: 96, left: 54,
-        opacity: titleIn, transform: `translateY(${(1 - titleIn) * -40}px) scale(${titleScale})`, transformOrigin: 'left top',
+        opacity: titleIn * (1 - gridPhase), transform: `translateY(${(1 - titleIn) * -40}px) scale(${titleScale})`, transformOrigin: 'left top',
       }}>
         <div style={{ fontSize: 22, letterSpacing: 7, color: CYAN }}>YANMEN · ANNUAL REPORT</div>
         <div style={{ fontSize: 112, fontWeight: 900, color: '#fff', lineHeight: 1.05, marginTop: 6, textShadow: `0 0 34px ${CYAN}66` }}>
@@ -182,6 +183,38 @@ export const IntroMaps: React.FC = () => {
             strokeDashoffset={interpolate(frame, [FAN_AT + 14, FAN_AT + 54], [2 * (688 + 884), 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}
             opacity={0.9} />
         </svg>
+      )}
+
+      {/* 网格阶段：大数字统计 */}
+      {frame > FAN_AT + 4 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 150,
+            left: 0,
+            right: 0,
+            opacity: gridPhase,
+            transform: `translateY(${(1 - gridPhase) * 30}px)`,
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: 0 }}>
+            {[
+              { n: '47', u: '期', c: '#FFC14D' },
+              { n: '45', u: '张图', c: '#00E5FF' },
+              { n: '3687', u: '次打卡', c: '#FF2BD6' },
+            ].map((x, i) => (
+              <div key={x.u} style={{ display: 'flex', alignItems: 'flex-end' }}>
+                {i > 0 && <div style={{ width: 2, height: 92, background: 'rgba(255,255,255,0.14)', margin: '0 34px 12px' }} />}
+                <div style={{ textAlign: 'center' }}>
+                  <div style={{ fontSize: 104, fontWeight: 900, color: x.c, lineHeight: 1, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 40px ${x.c}66` }}>
+                    {x.n}
+                  </div>
+                  <div style={{ fontSize: 26, color: 'rgba(255,255,255,0.62)', marginTop: 8, letterSpacing: 2 }}>{x.u}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
       )}
 
       {frame > FAN_AT + 40 && (
