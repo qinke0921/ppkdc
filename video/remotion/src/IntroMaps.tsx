@@ -25,7 +25,8 @@ export const IntroMaps: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
-  const titleIn = spring({ frame: frame - 2, fps, config: { damping: 200 } });
+  const titleIn = spring({ frame: frame - 20, fps, config: { damping: 200 } });
+  const leadLine = interpolate(frame, [0, 18], [0, 1], { extrapolateRight: 'clamp' });
   const fan = spring({ frame: frame - FAN_AT, fps, config: { damping: 26, stiffness: 70 } });
 
   const shown = Math.min(ALL.length, Math.max(0, Math.floor((frame - START) / STEP) + 1));
@@ -40,6 +41,21 @@ export const IntroMaps: React.FC = () => {
           background: 'radial-gradient(circle at 50% 30%, rgba(80,26,140,0.6) 0%, rgba(8,5,20,0.96) 55%, #05060F 100%)',
         }}
       />
+
+      {frame < 26 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: '46%',
+            left: '50%',
+            transform: 'translate(-50%, -50%)',
+            width: 420 * leadLine,
+            height: 3,
+            background: `linear-gradient(90deg, transparent, ${CYAN}, ${MAGENTA}, transparent)`,
+            boxShadow: `0 0 24px ${CYAN}88`,
+          }}
+        />
+      )}
 
       <div style={{ position: 'absolute', top: 74, left: 54, opacity: titleIn, transform: `translateY(${(1 - titleIn) * 24}px)` }}>
         <div style={{ fontSize: 22, letterSpacing: 7, color: CYAN }}>YANMEN · ANNUAL REPORT</div>
