@@ -9,9 +9,9 @@ const FONT = '"PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
 type W = { index: number; mapName: string; image: string; dateRange: string; pass: number; roster: number };
 const ALL = mapsRaw as unknown as W[];
 
-const STEP = 9;          // 每张 0.3 秒
+const STEP = 4.5;        // 每张 0.15 秒
 const START = 24;
-const FAN_AT = START + ALL.length * STEP + 12;
+const FAN_AT = Math.round(START + ALL.length * STEP + 12);
 const FAN_DUR = 46;
 const HOLD = 40;
 export const INTRO_LEN = FAN_AT + FAN_DUR + HOLD;
@@ -54,10 +54,10 @@ export const IntroMaps: React.FC = () => {
       {/* 卡片从上方一路往下叠 */}
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 }}>
         {ALL.map((m, i) => {
-          const appear = START + i * STEP;
+          const appear = Math.round(START + i * STEP);
           if (frame < appear) return null;
           const pop = spring({ frame: frame - appear, fps, config: { damping: 24, stiffness: 110 } });
-          const s = interpolate(frame, [appear, appear + 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+          const s = 1;
           const sx = (seeded(i, 1) - 0.5) * 44;
           const sy = i * 16;
           const rot = (seeded(i, 3) - 0.5) * 7;
@@ -93,6 +93,7 @@ export const IntroMaps: React.FC = () => {
               }}
             >
               <Img src={staticFile(m.image)} style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              {i === shown - 1 && (
               <div
                 style={{
                   position: 'absolute',
@@ -117,6 +118,7 @@ export const IntroMaps: React.FC = () => {
                   <div style={{ fontSize: 16, color: 'rgba(255,255,255,0.5)' }}>达标/名单</div>
                 </div>
               </div>
+              )}
             </div>
           );
         })}
