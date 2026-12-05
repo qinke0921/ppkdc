@@ -230,7 +230,7 @@ export const Sample: React.FC = () => {
           opacity: endFade,
         }}
       >
-        PLAY.CLUB
+        主演亲传弟子
       </div>
 
       {/* 暗角 */}
