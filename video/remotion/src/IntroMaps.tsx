@@ -10,9 +10,9 @@ type W = { index: number; mapName: string; image: string; dateRange: string; pas
 const ALL = mapsRaw as unknown as W[];
 
 const STEP = 4.5;
-const START = 30;
-const TITLE_AT = 246;
-const FAN_AT = 258;
+const START = 100;
+const TITLE_AT = 316;
+const FAN_AT = 328;
 const FAN_DUR = 46;
 const HOLD = 36;
 export const INTRO_LEN = FAN_AT + FAN_DUR + HOLD;
@@ -43,10 +43,10 @@ export const IntroMaps: React.FC = () => {
       />
 
       {/* 开场传送门 */}
-      {frame < 40 && (
+      {frame < 100 && (
         <svg width="1080" height="1920" viewBox="0 0 1080 1920" style={{ position: 'absolute', inset: 0 }}>
           {[0, 1, 2, 3].map((i) => {
-            const p = interpolate(frame, [i * 4, 26 + i * 4], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const p = interpolate(frame, [i * 5, 62 + i * 6], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
             const r = 30 + p * (420 + i * 90);
             return (
               <circle key={i} cx={540} cy={950} r={r} fill="none" stroke={i % 2 ? MAGENTA : CYAN}
@@ -56,8 +56,8 @@ export const IntroMaps: React.FC = () => {
           })}
           {Array.from({ length: 18 }, (_, i) => {
             const a = (i / 18) * Math.PI * 2 + frame * 0.03;
-            const len = interpolate(frame, [0, 26], [0, 260], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-            const fade = Math.max(0, 1 - frame / 38);
+            const len = interpolate(frame, [0, 70], [0, 300], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+            const fade = Math.max(0, 1 - frame / 88);
             return (
               <line key={`l${i}`} x1={540 + Math.cos(a) * 70} y1={950 + Math.sin(a) * 70}
                 x2={540 + Math.cos(a) * (70 + len)} y2={950 + Math.sin(a) * (70 + len)}
@@ -65,6 +65,54 @@ export const IntroMaps: React.FC = () => {
             );
           })}
         </svg>
+      )}
+
+      {/* 开场主标题 */}
+      {frame < 44 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 860,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: interpolate(frame, [4, 16], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+              * interpolate(frame, [30, 42], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(frame, [4, 20], [24, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+          }}
+        >
+          <div style={{ fontSize: 58, fontWeight: 900, color: '#FFC14D', letterSpacing: 6, textShadow: `0 0 30px rgba(255,193,77,0.45)` }}>
+            主演亲传弟子
+          </div>
+          <div style={{ fontSize: 40, fontWeight: 700, color: '#fff', letterSpacing: 3, marginTop: 16 }}>
+            2025 — 2026 年度总结
+          </div>
+          <div style={{ width: 260, height: 3, margin: '22px auto 0', background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
+        </div>
+      )}
+
+      {/* 开场主标题 */}
+      {frame < 100 && (
+        <div
+          style={{
+            position: 'absolute',
+            top: 820,
+            left: 0,
+            right: 0,
+            textAlign: 'center',
+            opacity: interpolate(frame, [6, 22], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
+              * interpolate(frame, [84, 98], [1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' }),
+            transform: `translateY(${interpolate(frame, [6, 26], [28, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })}px)`,
+          }}
+        >
+          <div style={{ fontSize: 62, fontWeight: 900, color: '#FFC14D', letterSpacing: 8, textShadow: '0 0 34px rgba(255,193,77,0.5)' }}>
+            主演亲传弟子
+          </div>
+          <div style={{ fontSize: 42, fontWeight: 700, color: '#fff', letterSpacing: 4, marginTop: 18 }}>
+            2025 — 2026 年度总结
+          </div>
+          <div style={{ width: 300, height: 3, margin: '26px auto 0', background: `linear-gradient(90deg, transparent, ${CYAN}, transparent)` }} />
+        </div>
       )}
 
       {/* 卡片堆叠（此阶段不出现标题） */}
@@ -125,7 +173,6 @@ export const IntroMaps: React.FC = () => {
           演门
         </div>
         <div style={{ width: 280, height: 5, background: MAGENTA, marginTop: 10, boxShadow: `0 0 18px ${MAGENTA}` }} />
-        <div style={{ fontSize: 42, fontWeight: 700, color: '#fff', marginTop: 16 }}>2025 — 2026 年度总结</div>
         <div style={{ fontSize: 23, color: 'rgba(190,230,255,0.75)', marginTop: 6 }}>47 期 · 45 张图 · 3687 次打卡</div>
       </div>
 
@@ -176,14 +223,14 @@ export const IntroMaps: React.FC = () => {
           <Audio src={staticFile('sfx/tick.wav')} volume={0.08} playbackRate={0.9 + (i % 5) * 0.04} />
         </Sequence>
       ) : null))}
+      <Sequence from={8} durationInFrames={20}>
+        <Audio src={staticFile('sfx/thump.wav')} volume={0.3} />
+      </Sequence>
       <Sequence from={TITLE_AT} durationInFrames={20}>
         <Audio src={staticFile('sfx/thump.wav')} volume={0.35} />
       </Sequence>
       <Sequence from={FAN_AT} durationInFrames={25}>
         <Audio src={staticFile('sfx/whoosh.wav')} volume={0.22} />
-      </Sequence>
-      <Sequence from={FAN_AT + 20} durationInFrames={40}>
-        <Audio src={staticFile('sfx/shimmer.wav')} volume={0.16} />
       </Sequence>
 
       <AbsoluteFill style={{ background: 'radial-gradient(circle at 50% 40%, rgba(0,0,0,0) 45%, rgba(0,0,0,0.55) 100%)', pointerEvents: 'none' }} />
